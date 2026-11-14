@@ -1,5 +1,6 @@
 import {publishable,healthReviewed,selectBookEditions} from './publication-policy.mjs';
 export {publishable,healthReviewed};
+import {publicBook} from './book-offers.mjs';
 import config from '../../site.config.json';
 import {featuredBookSlug,readingScope} from './editorial';
 export {config};
@@ -21,7 +22,7 @@ export const books = (selectBookEditions(Object.values(modules),Object.values(pr
 
 // LUMENDIA_DRY_RUN: ensayo local de la salida de producción antes de las aprobaciones; publish-library.mjs nunca lo activa.
 export const dryRun = process.env.LUMENDIA_DRY_RUN === '1';
-export const available = books.filter(b=> preview || dryRun || publishable(b));
+export const available = books.filter(b=> preview || dryRun || publishable(b)).map(publicBook);
 export const featured = available.find(b=>b.slug===featuredBookSlug&&publishable(b)) ?? available.find(b=>publishable(b)&&readingScope(b)==='complete'&&(b.language??'es')==='es');
 export const categories = ['Salud y cuidados','Estudio y universidad','Educación y docentes','Seguridad e higiene','Medicina laboral','Primeros auxilios','Infografías','Tecnología cotidiana'].filter(c=>available.some(b=>b.category===c));
 export const bookUrl = (b:Book) => `/libros/${b.slug}/`;

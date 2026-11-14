@@ -1,3 +1,4 @@
+import {bookOffers} from '../src/lib/book-offers.mjs';
 import approvedResources from '../src/content/approved-resources.json' with {type:'json'};
 import {registry} from '../src/lib/publication-policy.mjs';
 import {validateResourceManifest} from './verify-public-artifact.mjs';
@@ -30,6 +31,7 @@ export function launchReport(){
  const included=books.filter(publishable);
  const excluded=books.filter(b=>!publishable(b)).map(b=>`${b.slug}: ${bookEligibility(b).errors.join('; ')}`);
  const errors=validateResourceManifest(approvedResources,registry);
+ if(!bookOffers['ia-para-docentes'].freeUrl)errors.push('Falta el enlace de Payhip del PDF de 10 prompts gratis.');
  if(!included.length)errors.push('No hay ningún libro publicable.');
  if(!config.legal.approved||!config.legal.responsibleName||!config.legal.jurisdiction||!config.contactEmail)errors.push('Faltan datos del responsable, contacto y jurisdicción (legal.*, contactEmail).');
  for(const b of included){

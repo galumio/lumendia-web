@@ -1,3 +1,4 @@
+import {bookOffers} from '../src/lib/book-offers.mjs';
 // Exact destinations authorized per sample, never a host-wide exception.
 export const samplePurchases = Object.freeze({
   'ia-cotidiana-para-adultos-mayores': 'https://payhip.com/b/CHPS9',
@@ -14,6 +15,7 @@ export function commercialLinkAllowed(href, file) {
   try { decoded = decodeURIComponent(href); } catch { return false; }
   if (!/payhip|etsy/i.test(decoded)) return true;
   const path = file.replaceAll('\\', '/');
+  if (Object.entries(bookOffers).some(([slug, offer]) => path.includes(`/libros/${slug}/`) && [offer.url, offer.freeUrl].includes(href))) return true;
   return Object.entries(samplePurchases).some(([slug, url]) =>
     href === url && path.includes(`/libros/${slug}/`));
 }

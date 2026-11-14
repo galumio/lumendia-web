@@ -1,3 +1,4 @@
+import {bookOffers} from '../src/lib/book-offers.mjs';
 // Publica la biblioteca en lumendia.com.ar a partir de un build local.
 // El contenido nunca entra al repositorio: el paquete se adjunta a un release BORRADOR (visible solo
 // para quienes tienen acceso de escritura) y el workflow deploy-library.yml lo verifica y despliega.
@@ -66,7 +67,7 @@ const runInfo=await dispatchAndWait('deploy-library.yml',{release_id:String(rele
 // Comprobación pública posterior al despliegue (la CDN de Pages puede tardar unos minutos).
 // Libros incluidos: responden con su ficha y sus recursos intactos. Libros excluidos: deben dar 404.
 const included=new Set(manifest.books.map(b=>b.slug));
-const checks=[['/','book-card'],['/biblioteca/','book-card'],...manifest.books.map(b=>[`/libros/${b.slug}/`,'toc-list'])];
+const checks=[['/','book-card'],['/biblioteca/','book-card'],...manifest.books.map(b=>[`/libros/${b.slug}/`,bookOffers[b.slug]?'Ver la guía completa':'toc-list'])];
 const excludedPaths=loadBooks().filter(b=>!included.has(b.slug)).map(b=>`/libros/${b.slug}/`);
 const pdfs=manifest.books.flatMap(b=>b.resources);
 for(let attempt=0;attempt<18;attempt++){

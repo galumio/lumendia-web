@@ -1,3 +1,4 @@
+import {bookOffers} from '../src/lib/book-offers.mjs';
 import {verifyArtifact} from './verify-public-artifact.mjs';
 import {commercialLinkAllowed,samplePurchases} from './commercial-links.mjs';
 // Validación estática de contenido y salidas compiladas.
@@ -98,9 +99,10 @@ for(const dir of dirs.length?dirs:['public','dist','.preview']){
    const included=existsSync(join(dir,'libros',b.slug,'index.html'));
    if(!dryRun)assert(included===publishable(b),`${b.slug}: ${publishable(b)?'falta en':'no aprobado y presente en'} la salida de producción`);
    if(!included)continue;
-   for(const p of b.pages)assert(existsSync(join(dir,'libros',b.slug,p.slug,'index.html')),`${b.slug}: falta la página ${p.slug}`);
+   for(const p of b.pages)assert(existsSync(join(dir,'libros',b.slug,p.slug,'index.html'))===!Boolean(bookOffers[b.slug]),`${b.slug}: falta la página ${p.slug}`);
    for(const r of b.resources??[]){const f=join(dir,'recursos',r.slug+'.'+(r.format??'pdf'));assert(existsSync(f)&&hash(f)===r.sha256,`${b.slug}: recurso ausente o alterado ${r.slug}`)}
-   if(b.premium?.url)assert(read(join(dir,'libros',b.slug,'index.html')).includes(`href="${b.premium.url}"`),`${b.slug}: falta el enlace premium`);
+   if(bookOffers[b.slug])assert(read(join(dir,'libros',b.slug,'index.html')).includes(`href="${bookOffers[b.slug].url}"`),`${b.slug}: falta el enlace comercial`);
+   else if(b.premium?.url)assert(read(join(dir,'libros',b.slug,'index.html')).includes(`href="${b.premium.url}"`),`${b.slug}: falta el enlace premium`);
    else if(!b.premium)assert(!read(join(dir,'libros',b.slug,'index.html')).includes('id="kit"'),`${b.slug}: tarjeta premium sin producto`);
   }
  }
