@@ -1,4 +1,4 @@
-import {bookOffers} from '../src/lib/book-offers.mjs';
+import {bookOffers,offerRoutes} from '../src/lib/book-offers.mjs';
 import {readFileSync,readdirSync,lstatSync,existsSync} from 'node:fs';
 import {resolve,relative,join} from 'node:path';
 import {pathToFileURL} from 'node:url';
@@ -48,14 +48,14 @@ export function verifyArtifact(directory,{manifest=resources,policy=registry,pre
   if(path.startsWith('/libros/')&&path.endsWith('/index.html')){
    const slug=path.split('/')[2],record=bookRecords[slug],route=path.slice(0,-10);
    if(!record||!eligible('book:'+slug))errors.push('Libro no elegible: '+slug);
-   else if(bookOffers[slug] && route!==`/libros/${slug}/`)errors.push('Lectura retirada: '+route);
+   else if(bookOffers[slug] && !offerRoutes(slug).includes(route))errors.push('Lectura retirada: '+route);
    else if(!record.routes.includes(route))errors.push('Ruta no autorizada: '+route);
    const body=record?.bodies?.find(b=>b.path===route);
-   if(body){const html=readFileSync(f,'utf8'),actual=html.match(/<article class="reader-content"[^>]*>([\s\S]*?)<\/article>/)?.[1];if(actual===undefined||sha256(actual.trim())!==body.sha256)errors.push('Texto web alterado: '+route);}
+   if(body){const html=readFileSync(f,'utf8'),actual=html.match(/<article class="reader-content"[^>]*>([\s\S]*?)<\/article>/)?.[1];if(actual===undefined||sha256(actual.trim())!==(bookOffers[slug]?.sampleHashes?.[route.split('/')[3]]??body.sha256))errors.push('Texto web alterado: '+route);}
   }
  }
  for(const r of allowed)if(!existsSync(join(root,r.path)))errors.push('Falta recurso autorizado: '+r.path);
- for(const [slug,record] of Object.entries(bookRecords))if(eligible('book:'+slug))for(const path of (bookOffers[slug]?[`/libros/${slug}/`]:record.routes??[]))if(!existsSync(join(root,path,'index.html')))errors.push('Falta página autorizada: '+path);
+ for(const [slug,record] of Object.entries(bookRecords))if(eligible('book:'+slug))for(const path of (bookOffers[slug]?offerRoutes(slug):record.routes??[]))if(!existsSync(join(root,path,'index.html')))errors.push('Falta página autorizada: '+path);
  for(const [key,record] of Object.entries(policy.records))if(key.startsWith('editorial:')&&eligible(key)&&!existsSync(join(root,record.path,'index.html')))errors.push('Falta entrada editorial: '+record.path);
  return errors;
 }

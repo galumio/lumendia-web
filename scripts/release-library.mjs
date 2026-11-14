@@ -31,6 +31,7 @@ export function launchReport(){
  const included=books.filter(publishable);
  const excluded=books.filter(b=>!publishable(b)).map(b=>`${b.slug}: ${bookEligibility(b).errors.join('; ')}`);
  const errors=validateResourceManifest(approvedResources,registry);
+ for(const [slug,offer] of Object.entries(bookOffers))if(!offer.url||!/^https:\/\/payhip\.com\/b\/[A-Za-z0-9]+$/.test(offer.url))errors.push(`${slug}: falta un enlace de Payhip válido.`);
  if(!bookOffers['ia-para-docentes'].freeUrl)errors.push('Falta el enlace de Payhip del PDF de 10 prompts gratis.');
  if(!included.length)errors.push('No hay ningún libro publicable.');
  if(!config.legal.approved||!config.legal.responsibleName||!config.legal.jurisdiction||!config.contactEmail)errors.push('Faltan datos del responsable, contacto y jurisdicción (legal.*, contactEmail).');

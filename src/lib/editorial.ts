@@ -3,6 +3,7 @@ import {bookOffers} from './book-offers.mjs';
 export type ReadingScope = 'complete' | 'additional-paid' | 'sample' | 'commercial';
 export const featuredBookSlug = 'como-estudiar-para-un-final';
 export function readingScope(book:{slug:string;sample?:boolean;completeReading?:boolean}):ReadingScope {
+ if(bookOffers[book.slug]?.samplePages?.length) return 'sample';
  if(bookOffers[book.slug]) return 'commercial';
  if(book.sample) return 'sample';
  return book.slug==='ia-para-docentes'&&!book.completeReading ? 'additional-paid' : 'complete';
