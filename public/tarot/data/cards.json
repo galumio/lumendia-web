@@ -1,0 +1,642 @@
+{
+  "version": 1,
+  "imagenes_activas": false,
+  "intenciones": [
+    "amor",
+    "decision",
+    "trabajo",
+    "general"
+  ],
+  "posiciones": {
+    "pos1": "Situación actual",
+    "pos2": "Lo que no se ve",
+    "pos3": "Desenlace"
+  },
+  "cartas": [
+    {
+      "id": "loco",
+      "numero": "0",
+      "nombre": "El Loco",
+      "en_frase": "el Loco",
+      "tono": "abierta",
+      "claves": [
+        "comienzo",
+        "impulso",
+        "salto sin red",
+        "ligereza"
+      ],
+      "imagen": "img/00-loco.jpg",
+      "pos1": {
+        "amor": "Es posible que estés empezando algo, aunque todavía no sepas bien qué: un vínculo nuevo o una manera distinta de estar en uno que ya tenés. Hay más ganas que plan. Por ahora alcanza.",
+        "decision": "Una parte tuya ya quiere dar el paso. El Loco aparece cuando en una mano tenés la mochila armada y en la otra una lista de motivos para esperar. Mirá cuál de las dos pesa más.",
+        "trabajo": "Cuando arranca algo nuevo (un proyecto, un cambio de rol, una idea que todavía no tiene forma), el Loco suele estar cerca. Si te toca eso, lo estás sosteniendo más con entusiasmo que con números. Para arrancar sirve; para que dure vas a necesitar algo más.",
+        "general": "Alguien camina hacia un precipicio mirando el cielo mientras un perro le ladra entre los pies. Tal vez estés en un borde parecido: atrás, lo conocido; adelante, ningún mapa. El impulso y el aviso van juntos."
+      },
+      "pos2": {
+        "amor": "Lo que no se ve, quizás, es miedo a comprometerte disfrazado de libertad. O lo contrario: tantas ganas de que algo empiece que no mirás dónde pisás. Vale la pena preguntarte cuál de las dos te toca.",
+        "decision": "¿Y si la certeza que estás esperando no llega nunca? Ninguna de las opciones viene con garantía, y seguir juntando datos puede ser una forma elegante de no elegir.",
+        "trabajo": "Puede haber improvisación donde haría falta método: algo que empezó con impulso y nunca terminó de ordenarse. O un proyecto frenado porque no te animás a mostrarlo antes de que esté terminado.",
+        "general": "Algo en vos pide moverse y lo estás tapando con horarios, obligaciones o la opinión de otros. No hace falta tirarse al vacío. Alcanza con admitir que las ganas están."
+      }
+    },
+    {
+      "id": "mago",
+      "numero": "I",
+      "nombre": "El Mago",
+      "en_frase": "el Mago",
+      "tono": "luminosa",
+      "claves": [
+        "voluntad",
+        "herramientas",
+        "pasar a la acción",
+        "habilidad"
+      ],
+      "imagen": "img/01-mago.jpg",
+      "pos1": {
+        "amor": "Es posible que tengas en tus manos más de lo que creés para mejorar esa relación: palabras, gestos, tiempo. El Mago señala la parte que depende de vos. Si venís esperando que la otra persona dé el primer paso, esta carta te lo devuelve.",
+        "decision": "Sobre la mesa del Mago están todas las herramientas, sin nada escondido. Quizás ya tengas lo necesario para decidir y te falte solamente empezar. Mirá qué sabés hacer y con qué contás antes de pedir más información.",
+        "trabajo": "Si tenés la idea y las ganas pero todavía no arrancaste, el Mago habla de eso. Es una carta de pasar a la acción con lo que hay. No pide el plan perfecto. Pide la primera versión.",
+        "general": "Una mano apunta al cielo y la otra a la tierra: el Mago une lo que imaginás con lo que hacés. Es posible que tengas mucha energía disponible en este momento. La pregunta es hacia dónde la vas a llevar."
+      },
+      "pos2": {
+        "amor": "¿Cuánto de lo que mostrás en esa relación es actuación? Decir siempre lo que conviene y mostrar la versión más prolija también cansa. Vale preguntarte qué pasaría si dejaras ver la parte menos armada.",
+        "decision": "Tal vez confiás tanto en tu capacidad de resolver que no estás midiendo el costo. Que puedas con todo no significa que tengas que hacerlo todo.",
+        "trabajo": "Las herramientas están, pero repartidas en cinco proyectos ninguno avanza. El Mago en este lugar pregunta cuántos frentes abriste a la vez. Elegir uno también es una habilidad.",
+        "general": "Es posible que estés subestimando lo que sabés hacer. A veces frena la idea de que todavía falta prepararse, aunque la mesa ya esté puesta."
+      }
+    },
+    {
+      "id": "sacerdotisa",
+      "numero": "II",
+      "nombre": "La Sacerdotisa",
+      "en_frase": "la Sacerdotisa",
+      "tono": "abierta",
+      "claves": [
+        "intuición",
+        "silencio",
+        "lo que se sabe sin decir",
+        "espera"
+      ],
+      "imagen": "img/02-sacerdotisa.jpg",
+      "pos1": {
+        "amor": "Puede que en esa relación haya cosas que se entienden sin decirse, para bien o para mal. La Sacerdotisa habla de escuchar lo que no aparece en las palabras. Es probable que tu intuición sobre ese vínculo sepa algo que todavía no dijiste en voz alta.",
+        "decision": "Si te pasa que la razón te lleva para un lado y algo en el cuerpo te frena, esta carta toma en serio ese freno. No es momento de apurarse. Es posible que la respuesta necesite unos días de silencio para aparecer.",
+        "trabajo": "La Sacerdotisa pide observar más que mostrar. Puede haber información que todavía no circula, o decisiones que se toman en otra parte. Ahora, escuchar bien vale más que hablar primero.",
+        "general": "Una mujer sentada entre dos columnas, con un rollo a medio cubrir sobre las rodillas. La Sacerdotisa sugiere un momento para mirar hacia adentro. Puede que no necesites hacer nada todavía, más que prestar atención."
+      },
+      "pos2": {
+        "amor": "Una duda, un enojo, una pregunta que no hacés: si hay algo de eso guardado, también ocupa lugar en esa relación. Callar protege por un tiempo. Después empieza a pesar.",
+        "decision": "Tal vez ya sabés qué querés y te cuesta admitirlo porque complica las cosas. La Sacerdotisa en este lugar señala una respuesta que está ahí, aunque no la quieras escuchar.",
+        "trabajo": "Es posible que te falte información clave y estés decidiendo a ciegas. O que la tengas y no la estés usando. Antes de avanzar, conviene preguntar lo que nadie pregunta.",
+        "general": "Si algo te hace ruido y lo descartás por exagerado, esta carta te pide volver a mirarlo. Tu percepción, quizás, merece más crédito del que le das."
+      }
+    },
+    {
+      "id": "emperatriz",
+      "numero": "III",
+      "nombre": "La Emperatriz",
+      "en_frase": "la Emperatriz",
+      "tono": "luminosa",
+      "claves": [
+        "cuidado",
+        "lo que crece",
+        "cuerpo",
+        "abundancia"
+      ],
+      "imagen": "img/03-emperatriz.jpg",
+      "pos1": {
+        "amor": "Puede que ese vínculo esté en una etapa de cuidar y dejarse cuidar. Se nota en los detalles: una comida, un mensaje que llega a tiempo, un espacio compartido. La pregunta es si ese cuidado va y viene, o si sale siempre del mismo lado.",
+        "decision": "Si estás eligiendo con algo de margen (tiempo, apoyo, recursos), la Emperatriz no apura. Te pide pensar qué opción te deja más lugar para crecer, más que cuál queda mejor vista desde afuera.",
+        "trabajo": "Cuando algo que sembraste empieza a dar fruto, aunque sea de a poco, aparece la Emperatriz. Puede ser un cliente que vuelve, una tarea que ya te sale sin esfuerzo, un equipo que empieza a funcionar. Es un buen momento para registrar lo que ya está.",
+        "general": "La carta muestra un trigal maduro y una mujer recostada entre almohadones. Puede ser un momento fértil, en el que lo que hacés tiene con qué crecer. También habla de algo más simple: comer rico, dormir bien, salir al sol."
+      },
+      "pos2": {
+        "amor": "¿Cuánto cuidado das y cuánto recibís? Si la cuenta no cierra, eso quizás ya no te alcance. O cuidás tanto que a la otra persona no le queda espacio para proponer algo.",
+        "decision": "Tal vez estés poniendo primero lo que necesitan los demás y dejando afuera lo que necesitás vos. En este lugar, la Emperatriz pregunta quién te cuida mientras vos sostenés todo.",
+        "trabajo": "Puede haber un proyecto que creció más rápido de lo que podés atender. La abundancia también desordena. Fijate si hay algo que convenga podar para que lo demás respire.",
+        "general": "Hay algo bueno en tu vida que no estás registrando, porque llegó de a poco o porque ya te acostumbraste. Antes de buscar lo que falta, conviene hacer la cuenta de lo que hay."
+      }
+    },
+    {
+      "id": "emperador",
+      "numero": "IV",
+      "nombre": "El Emperador",
+      "en_frase": "el Emperador",
+      "tono": "abierta",
+      "claves": [
+        "orden",
+        "límites",
+        "estructura",
+        "autoridad"
+      ],
+      "imagen": "img/04-emperador.jpg",
+      "pos1": {
+        "amor": "Es posible que esa relación necesite acuerdos más claros: tiempos, responsabilidades, lo que sí y lo que no. El Emperador habla de límites que ordenan. Bien puestos, cuidan el vínculo.",
+        "decision": "El Emperador pide decidir con la cabeza fría y con criterios concretos: qué ganás, qué perdés, qué podés sostener en el tiempo. Con esa lista hecha, la decisión suele aclararse bastante.",
+        "trabajo": "Cuando hay mucho movimiento y poca estructura, esta carta pide orden: un sistema, un calendario, alguien que decida. Sin esa base, el esfuerzo se dispersa.",
+        "general": "Un hombre en un trono de piedra, con armadura debajo de la túnica y montañas peladas detrás. El Emperador habla de construir algo firme. Puede que sea momento de ordenar algún rincón de tu vida que viene a la deriva."
+      },
+      "pos2": {
+        "amor": "Las reglas que al principio daban seguridad a veces terminan dejando poco aire. ¿Hay demasiado control en esa relación, de un lado o del otro?",
+        "decision": "Tal vez la rigidez te está jugando en contra: un plan que ya decidiste y no querés revisar aunque cambiaron las condiciones. Desde adentro, la firmeza y la terquedad se parecen bastante.",
+        "trabajo": "Es posible que haya una autoridad, propia o ajena, que no estás cuestionando: un jefe, un cliente, una forma de hacer las cosas que nadie revisa. Respetar una estructura no obliga a dejar de preguntar.",
+        "general": "La armadura protege, pero pesa. Si te estás exigiendo un orden que no te deja respirar, fijate dónde podés aflojar sin que se caiga nada."
+      }
+    },
+    {
+      "id": "hierofante",
+      "numero": "V",
+      "nombre": "El Hierofante",
+      "en_frase": "el Hierofante",
+      "tono": "abierta",
+      "claves": [
+        "tradición",
+        "enseñanza",
+        "reglas compartidas",
+        "pertenencia"
+      ],
+      "imagen": "img/05-hierofante.jpg",
+      "pos1": {
+        "amor": "Puede que en esa relación pesen las costumbres: lo que se espera en una familia, cómo se hacen las cosas entre amigos, lo que corresponde. El Hierofante habla de esas reglas compartidas. Vale mirar cuáles elegiste y cuáles heredaste.",
+        "decision": "El Hierofante sugiere apoyarte en alguien con más experiencia, alguien que ya pasó por algo parecido. Quizás ya lo estés buscando, o te haga falta. Escuchar no te obliga a obedecer.",
+        "trabajo": "Si estás en un lugar con reglas claras, jerarquías y una forma establecida de hacer las cosas, esta carta habla de eso. Puede ser momento de aprender el oficio desde adentro, con alguien que te enseñe o con una formación.",
+        "general": "Dos figuras arrodilladas escuchan a otra que lleva corona y tiene dos llaves a sus pies. El Hierofante habla de pertenecer, de enseñar y aprender. Puede que estés buscando un grupo, una guía o una tradición donde apoyarte."
+      },
+      "pos2": {
+        "amor": "Tal vez estés sosteniendo ese vínculo de cierta manera porque así se hace, sin preguntarte si te sirve. Lo que funcionó en tu familia o en tu grupo no tiene por qué funcionar igual para vos.",
+        "decision": "¿Estás esperando permiso? De tu familia, de un jefe, de alguien que te diga que está bien. La decisión es tuya aunque nadie la apruebe.",
+        "trabajo": "Es posible que las reglas del lugar te estén frenando más de lo que te ordenan. O que no te animes a proponer algo distinto porque nadie lo hizo antes.",
+        "general": "Lo que frena acá, quizás, es una creencia sobre vos que aprendiste temprano y nunca revisaste: lo que podés, lo que te corresponde, lo que no es para vos. Vale la pena preguntarte de quién es esa voz."
+      }
+    },
+    {
+      "id": "enamorados",
+      "numero": "VI",
+      "nombre": "Los Enamorados",
+      "en_frase": "los Enamorados",
+      "tono": "luminosa",
+      "claves": [
+        "elección",
+        "valores",
+        "unión",
+        "coherencia"
+      ],
+      "imagen": "img/06-enamorados.jpg",
+      "pos1": {
+        "amor": "Puede que estés frente a una elección dentro de ese vínculo: acercarte o tomar distancia, decir o callar. Los Enamorados hablan de unión, y sobre todo de elegir según lo que valorás. Sea pareja, familia o amistad, la pregunta es qué querés cuidar.",
+        "decision": "Un ángel mira desde arriba a dos figuras paradas entre dos árboles. Es la imagen de una decisión que toca tus valores y la persona que querés ser. Elegir también es decir quién sos.",
+        "trabajo": "Si estás entre dos caminos laborales, esta carta pide mirar cuál se parece más a vos. Puede haber una alianza importante en juego: un socio, un equipo, un acuerdo.",
+        "general": "Los Enamorados aparecen cuando algo pide coherencia entre lo que pensás, lo que decís y lo que hacés. Puede que estés cerca de una elección que importa. No hace falta resolverla hoy, pero sí saber qué está en juego."
+      },
+      "pos2": {
+        "amor": "¿Esa relación funciona igual en tu cabeza que en la realidad? A veces cuesta ver a la otra persona como es, sin la imagen que armaste.",
+        "decision": "Tal vez estás tratando de elegir sin perder nada, y eso te paraliza. Toda elección deja algo afuera. Mirá qué podés soltar.",
+        "trabajo": "Es posible que tengas una diferencia de valores con alguien con quien trabajás y que todavía no haya salido a la superficie. Coincidir en el objetivo no alcanza si no coinciden en el camino.",
+        "general": "Decir que sí a algo que por dentro es un no, para evitar un conflicto, cansa más de lo que parece. Fijate si hay algo de eso en lo que estás sosteniendo."
+      }
+    },
+    {
+      "id": "carro",
+      "numero": "VII",
+      "nombre": "El Carro",
+      "en_frase": "el Carro",
+      "tono": "luminosa",
+      "claves": [
+        "avance",
+        "determinación",
+        "dirección",
+        "fuerzas opuestas"
+      ],
+      "imagen": "img/07-carro.jpg",
+      "pos1": {
+        "amor": "Dos esfinges, una blanca y una negra, tiran del carro sin riendas. Si en ese vínculo hay fuerzas que empujan para lados distintos, el Carro pide llevarlas igual hacia un mismo rumbo. Avanzar no exige que todo esté resuelto.",
+        "decision": "El Carro pide dirección: elegir un rumbo y sostenerlo aunque aparezcan dudas en el camino. Es posible que tengas más empuje del que creés. Lo que define el viaje es hacia dónde apuntás.",
+        "trabajo": "Cuando un proyecto empieza a moverse en serio, el Carro suele acompañar. Si estás en ese punto, el desafío es no perder el rumbo con la velocidad. Ganar terreno también exige saber dónde frenar.",
+        "general": "¿Hacia dónde vas? El Carro hace esa pregunta con insistencia. Puede que tengas energía de sobra y lo que falte sea dirección. Una meta clara ordena el resto."
+      },
+      "pos2": {
+        "amor": "Debajo de tanto avance puede esconderse una lucha por el control de esa relación. Avanzar juntos no significa que uno maneje y el otro acompañe.",
+        "decision": "Cuando el foco está puesto solo en llegar, se pierde de vista para qué. La pregunta oculta acá es si la meta sigue siendo tuya o si la arrastra la inercia.",
+        "trabajo": "¿Estás empujando algo que ya no tiene hacia dónde ir? Hay proyectos que avanzan por pura inercia. La fuerza de voluntad sirve, pero no reemplaza un buen rumbo.",
+        "general": "La armadura del Carro sostiene, pero también tapa. ¿Qué estás dejando de sentir para seguir andando? A veces el cansancio viaja escondido."
+      }
+    },
+    {
+      "id": "fuerza",
+      "numero": "VIII",
+      "nombre": "La Fuerza",
+      "en_frase": "la Fuerza",
+      "tono": "luminosa",
+      "claves": [
+        "paciencia",
+        "coraje sereno",
+        "dominio propio",
+        "ternura firme"
+      ],
+      "imagen": "img/08-fuerza.jpg",
+      "pos1": {
+        "amor": "Una mujer cierra con suavidad la boca de un león. En ese vínculo puede hacer falta esa clase de fuerza: firme sin ser dura. Si hay tensión, la paciencia sostiene más que la pelea.",
+        "decision": "La Fuerza pide decidir sin apurarte por miedo ni por enojo. Puede que la opción que te sirve sea la que exige más calma. Coraje también es esperar el momento.",
+        "trabajo": "Si hay una situación difícil en el trabajo (alguien complicado, una presión constante), esta carta habla de manejarla sin perder el eje. Lo que se doma con paciencia dura más que lo que se impone.",
+        "general": "Más ternura con vos, quizás, es lo que este momento pide. La Fuerza calma al león sin pelearle. Es posible que estés aprendiendo a convivir con algo intenso que llevás adentro."
+      },
+      "pos2": {
+        "amor": "¿Hay un enojo que estás conteniendo para no romper nada? Contener ayuda un tiempo. Si nunca sale, termina mordiendo por otro lado.",
+        "decision": "Quizás estés confundiendo fuerza con aguante. Bancarse algo indefinidamente no es lo mismo que elegirlo.",
+        "trabajo": "Sostener la imagen de que todo está bajo control cuesta. A veces lo que frena es no permitirse pedir ayuda.",
+        "general": "Cuando hay una parte tuya que preferís no mirar, esta carta sugiere acercarte despacio, sin juzgarla. El león se calma con paciencia, no a los golpes."
+      }
+    },
+    {
+      "id": "ermitano",
+      "numero": "IX",
+      "nombre": "El Ermitaño",
+      "en_frase": "el Ermitaño",
+      "tono": "abierta",
+      "claves": [
+        "introspección",
+        "retiro",
+        "búsqueda",
+        "luz propia"
+      ],
+      "imagen": "img/09-ermitano.jpg",
+      "pos1": {
+        "amor": "Un hombre solo en la cima, con un farol que alumbra apenas el paso siguiente. A lo mejor te hace falta un poco de distancia en ese vínculo para entender qué querés. Tomar espacio no es lo mismo que irse.",
+        "decision": "El Ermitaño pide pensar a solas, lejos de las opiniones ajenas. Puede que la respuesta aparezca cuando dejes de consultarla con todo el mundo. Un paseo, una libreta, una tarde sin pantalla.",
+        "trabajo": "Si sentís que necesitás frenar para repensar hacia dónde vas, esta carta acompaña eso. Es una etapa para estudiar, revisar e ir más hondo en lo que sabés. El ruido puede esperar.",
+        "general": "Un rato en silencio, sin hacer nada, a veces dice más que muchas conversaciones. Es posible que sea momento de mirar más hacia adentro que hacia afuera. El farol alumbra poco, pero alcanza para el próximo paso."
+      },
+      "pos2": {
+        "amor": "Si te alejás cada vez que algo se complica, quizás haya aislamiento disfrazado de independencia. El vínculo lo registra aunque nadie lo diga.",
+        "decision": "Pensar mucho a veces se vuelve una forma de no actuar. El Ermitaño en este lugar pregunta si seguís buscando respuestas o si ya las tenés y te da miedo bajar de la montaña.",
+        "trabajo": "¿Estás trabajando demasiado en soledad? Un proyecto que nadie ve tampoco recibe ayuda ni correcciones. Mostrarlo antes puede ahorrarte tiempo.",
+        "general": "Retirarse sirve cuando es una elección. Si detrás hay cansancio de los demás o miedo a que te vean, vale la pena saberlo."
+      }
+    },
+    {
+      "id": "rueda",
+      "numero": "X",
+      "nombre": "La Rueda de la Fortuna",
+      "en_frase": "la Rueda de la Fortuna",
+      "tono": "abierta",
+      "claves": [
+        "ciclos",
+        "cambio",
+        "lo que no se controla",
+        "momento"
+      ],
+      "imagen": "img/10-rueda.jpg",
+      "pos1": {
+        "amor": "Una rueda gira con figuras que suben y bajan. Si ese vínculo está cambiando de etapa, esta carta habla de ciclos: lo que fue no vuelve igual y lo que viene todavía no tiene forma. Acompañar el giro cansa menos que frenarlo.",
+        "decision": "La Rueda aparece cuando algo se mueve más allá de tu control. Puede que el momento de decidir esté llegando solo, empujado por las circunstancias. Lo que sí podés elegir es cómo te parás frente al cambio.",
+        "trabajo": "Si hay movimiento en lo laboral, algo que se abre o algo que se cierra, la Rueda lo pone en contexto: todo ciclo tiene su vuelta. Conviene separar la parte que depende de vos de la que no.",
+        "general": "Cuatro figuras leen tranquilas en las esquinas mientras la rueda gira. Si algún ciclo se está cerrando en tu vida, esta carta pide notarlo. Es posible que la calma pase por entender el movimiento más que por frenarlo."
+      },
+      "pos2": {
+        "amor": "La misma discusión, el mismo final, con distintas personas o en distintos momentos: quizás lo oculto sea un patrón que se repite. Verlo es el primer paso para cortarlo.",
+        "decision": "Cuando todo parece depender de la suerte, es fácil sentarse a esperar. ¿Hay algo que estás dejando en manos del azar y que en realidad podrías mover vos?",
+        "trabajo": "Un ciclo que ya terminó y seguís sosteniendo puede explicar el estancamiento. Reconocer que algo cumplió su tiempo también es avanzar.",
+        "general": "Tal vez te cueste aceptar lo que no controlás. La rueda gira igual. Soltar el volante en lo que no depende de vos deja energía para lo que sí."
+      }
+    },
+    {
+      "id": "justicia",
+      "numero": "XI",
+      "nombre": "La Justicia",
+      "en_frase": "la Justicia",
+      "tono": "abierta",
+      "claves": [
+        "equilibrio",
+        "verdad",
+        "consecuencias",
+        "claridad"
+      ],
+      "imagen": "img/11-justicia.jpg",
+      "pos1": {
+        "amor": "La Justicia sostiene una balanza en una mano y una espada en la otra. En ese vínculo, mirar con honestidad qué das y qué recibís puede aclarar bastante. Una relación equilibrada no lleva la cuenta todo el tiempo, pero tampoco deja a nadie debiendo de más.",
+        "decision": "La Justicia pide decidir con los datos sobre la mesa, sin adornarlos. Es posible que ya sepas qué es lo justo para vos, aunque no sea lo más cómodo. Cada opción tiene consecuencias, y esta carta pide mirarlas de frente.",
+        "trabajo": "Si hay un acuerdo, una evaluación o una cuenta pendiente en el trabajo, esta carta pide claridad. Poner las cosas por escrito, revisar lo pactado y decir lo que corresponde ahorra malentendidos.",
+        "general": "Hay cuentas pendientes que son con uno mismo, y la Justicia las pone sobre la mesa. Une lo que hiciste con lo que te pasa. Puede que sea momento de hacerte cargo de algo, sin culpa y sin excusas."
+      },
+      "pos2": {
+        "amor": "Un favor que pesa, una herida que no se habló: las deudas que nadie nombra inclinan la balanza. ¿Hay alguna así en esa relación?",
+        "decision": "Detrás de la duda puede haber miedo a lastimar a alguien. A veces la decisión justa incomoda a otros, y eso no la vuelve equivocada.",
+        "trabajo": "¿Sentís que das más de lo que te reconocen? Si la balanza está inclinada hace tiempo, el desgaste se acumula. Nombrarlo es el primer paso para equilibrarla.",
+        "general": "Tal vez te estés juzgando con una vara que no usarías con nadie más. La espada de la Justicia corta para los dos lados."
+      }
+    },
+    {
+      "id": "colgado",
+      "numero": "XII",
+      "nombre": "El Colgado",
+      "en_frase": "el Colgado",
+      "tono": "abierta",
+      "claves": [
+        "pausa",
+        "otra perspectiva",
+        "entrega",
+        "espera fértil"
+      ],
+      "imagen": "img/12-colgado.jpg",
+      "pos1": {
+        "amor": "Un hombre cuelga cabeza abajo de un árbol, con la cara tranquila y un halo alrededor. Si ese vínculo está en pausa, esta carta invita a mirarlo desde otro ángulo. Lo que hoy parece estancado quizás tenga sentido visto al revés.",
+        "decision": "El Colgado pide no forzar la decisión. Puede que todavía falte una pieza, o que necesites ver la situación desde un lugar que no probaste. Esperar a propósito es distinto de postergar.",
+        "trabajo": "Si un proyecto está frenado y destrabarlo no depende de vos, esta carta habla de esa espera. Usar este tiempo para aprender, revisar o descansar también es avanzar.",
+        "general": "¿Qué cambiaría si miraras todo dado vuelta? Es posible que estés en una pausa de esas que no se eligen pero enseñan. El Colgado espera con los ojos abiertos."
+      },
+      "pos2": {
+        "amor": "Dar sin límite, a la larga, deja de ser generosidad. Si estás haciendo en silencio un sacrificio que nadie te pidió, esta carta lo pone a la vista.",
+        "decision": "Esperar puede ser una manera de no arriesgar lo que tenés. Quedarse colgado también es una elección, aunque no lo parezca.",
+        "trabajo": "¿Estás esperando que algo cambie solo? Hay pausas que sirven y pausas que se estiran por inercia. Esta carta pide distinguir cuál es la tuya.",
+        "general": "Tal vez te estés aferrando a una forma de ver las cosas que ya no te sirve. Darla vuelta da vértigo. Del otro lado puede haber alivio."
+      }
+    },
+    {
+      "id": "muerte",
+      "numero": "XIII",
+      "nombre": "La Muerte",
+      "en_frase": "la Muerte",
+      "tono": "aspera",
+      "claves": [
+        "fin de etapa",
+        "cierre",
+        "transformación",
+        "dejar atrás"
+      ],
+      "imagen": "img/13-muerte.jpg",
+      "pos1": {
+        "amor": "Una etapa de esa relación puede estar terminando: una forma de tratarse, una costumbre, un modo de estar. La Muerte habla de cierres que dejan lugar a otra cosa. Lo que se cierra es una manera de estar, y lo que sigue todavía está por verse.",
+        "decision": "Si estás por decidir, la Muerte pide reconocer qué ya terminó, aunque todavía no lo hayas dicho en voz alta. Elegir se vuelve más simple cuando dejás de sostener lo que se acabó. Cerrar una puerta también es una decisión.",
+        "trabajo": "Cuando un proyecto, un puesto o una forma de trabajar llega a su fin, aparece esta carta. Puede que estés en ese punto, con algo que ya no da más de sí. Los cierres bien hechos dejan espacio para lo que sigue.",
+        "general": "Toda etapa tiene un final, y la Muerte habla de eso: de cerrar, de soltar, de transformarse. Detrás del jinete, un sol sale entre dos torres. Lo que termina deja lugar para algo que todavía no tiene nombre."
+      },
+      "pos2": {
+        "amor": "¿Hay algo en esa relación que ya terminó y seguís sosteniendo por costumbre? Una etapa que se estira de más cansa a todos.",
+        "decision": "Es posible que te cueste soltar una opción porque hacerlo sería admitir un final. Mientras siga abierta, ocupa el lugar de lo nuevo.",
+        "trabajo": "Puede que te estés aferrando a una forma de trabajar que ya cumplió su ciclo. Lo conocido da seguridad aunque ya no sirva.",
+        "general": "Lo que cuesta acá, quizás, es despedir una versión de vos que ya no encaja. Cambiar también implica dejar algo atrás, y eso pide su tiempo."
+      }
+    },
+    {
+      "id": "templanza",
+      "numero": "XIV",
+      "nombre": "La Templanza",
+      "en_frase": "la Templanza",
+      "tono": "luminosa",
+      "claves": [
+        "equilibrio",
+        "mezcla",
+        "paciencia",
+        "medida justa"
+      ],
+      "imagen": "img/14-templanza.jpg",
+      "pos1": {
+        "amor": "Un ángel pasa agua de una copa a otra sin derramar una gota. Ese vínculo quizás esté pidiendo esa clase de cuidado: ni todo ni nada, la medida justa. Las cosas se acomodan mejor cuando nadie fuerza los tiempos.",
+        "decision": "La Templanza pide no elegir desde los extremos. Es posible que la mejor opción combine partes de las dos que tenés en mente. Mezclar también es decidir.",
+        "trabajo": "Si venís con el trabajo a full o, al revés, con poco empuje, esta carta pide encontrar un ritmo que puedas sostener. Lo que se hace con medida dura más. Un pie en el agua y otro en la tierra, como el ángel.",
+        "general": "Equilibrio es la palabra de la Templanza, aunque no el equilibrio quieto: el que se busca todos los días. Puede que estés en un momento de ajustar, de probar, de ir encontrando tu medida. La paciencia acá juega a favor."
+      },
+      "pos2": {
+        "amor": "Ceder siempre para que no haya conflicto puede parecer equilibrio y no serlo. ¿Quién se está adaptando más en esa relación?",
+        "decision": "Detrás de tanta moderación puede haber miedo a jugarte por algo. A veces la medida justa es animarse a ir más lejos.",
+        "trabajo": "Tal vez estés repartiendo tu energía en partes iguales entre cosas que no pesan lo mismo. Darle a cada tarea su lugar real alivia bastante.",
+        "general": "Cuando todo se hace a las apuradas, la mezcla sale mal. Puede haber impaciencia escondida detrás del malestar: ganas de que las cosas ya estén resueltas."
+      }
+    },
+    {
+      "id": "diablo",
+      "numero": "XV",
+      "nombre": "El Diablo",
+      "en_frase": "el Diablo",
+      "tono": "aspera",
+      "claves": [
+        "apego",
+        "lo que ata",
+        "deseo",
+        "cadenas flojas"
+      ],
+      "imagen": "img/15-diablo.jpg",
+      "pos1": {
+        "amor": "Dos figuras encadenadas a un pedestal, con cadenas tan flojas que podrían sacárselas. Si en ese vínculo hay algo que ata más de lo que une, el Diablo lo pone sobre la mesa. Puede ser una dependencia, un rol del que cuesta salir, un acuerdo que nadie revisa.",
+        "decision": "Una opción que tienta y a la vez cierra puertas pide leer la letra chica. El Diablo pregunta qué te pide a cambio lo que te atrae. Elegir con eso a la vista cambia bastante.",
+        "trabajo": "Si sentís que no podés salir de un trabajo (por la plata, por miedo, por costumbre), esta carta habla de eso. Lo que da seguridad también puede encerrar. Mirar bien la cadena es el primer paso para ver qué tan floja está.",
+        "general": "Cuando algo te ata y al mismo tiempo te da algo a cambio, aparece el Diablo. Puede ser un hábito, una manera de vincularte, una idea fija. Las cadenas de la carta están flojas: retiene más el miedo a soltar que el candado."
+      },
+      "pos2": {
+        "amor": "Puede que haya algo en esa relación que te cuesta soltar aunque te haga mal: una costumbre, una dinámica, la necesidad de que te elijan. Nombrarlo le saca bastante fuerza.",
+        "decision": "¿Qué tenés miedo de perder si elegís distinto? A veces lo que frena es un apego que no se ve como tal.",
+        "trabajo": "La comodidad de lo conocido puede estar pesando más de lo que admitís. Quedarse también tiene un precio, aunque se pague de a poco.",
+        "general": "Tal vez haya un hábito o un pensamiento que vuelve una y otra vez aunque sepas que no te suma. La cadena está floja, y soltarla cuesta más que entenderla."
+      }
+    },
+    {
+      "id": "torre",
+      "numero": "XVI",
+      "nombre": "La Torre",
+      "en_frase": "la Torre",
+      "tono": "aspera",
+      "claves": [
+        "quiebre",
+        "verdad que irrumpe",
+        "estructura que cae",
+        "sacudón"
+      ],
+      "imagen": "img/16-torre.jpg",
+      "pos1": {
+        "amor": "Puede que algo se haya movido fuerte en esa relación: una discusión, algo que salió a la luz, un cambio que no esperabas. Si lo que parecía firme mostró grietas, duele, y a la vez deja ver mejor sobre qué estaba parado.",
+        "decision": "Hay decisiones que no aparecen solas: algo se rompe y obliga a elegir. Si es tu caso, con el piso moviéndose cuesta pensar tranquilo. Antes de decidir, puede servir separar lo que de verdad se cayó de lo que solo tambalea.",
+        "trabajo": "Si hay un sacudón en lo laboral (un cambio de planes, una estructura que dejó de funcionar, una noticia que reordena todo), esta carta lo nombra sin vueltas. Cae lo que estaba mal apoyado, por mucho que haya costado levantarlo.",
+        "general": "Un rayo, una corona que cae, dos figuras en el aire. Si estás en medio de un quiebre, o recién saliendo de uno, lo que tenías armado quizás ya no encaje igual. La carta es incómoda y bastante honesta: muestra qué pasa cuando una verdad entra de golpe."
+      },
+      "pos2": {
+        "amor": "Puede haber algo que sabés y no querés decir, o algo que intuís y no querés confirmar. La Torre en este lugar marca una tensión acumulada. Cuanto más se posterga, más ruido suele hacer cuando sale.",
+        "decision": "Tal vez te aferrás a una opción porque es la única que no te obliga a desarmar nada. La Torre pregunta qué estructura estás protegiendo y si todavía te sirve.",
+        "trabajo": "Lo que frena puede ser algo que todos ven y nadie nombra: un proceso que no anda, una relación tensa, un plan que perdió sentido. Sostenerlo te cuesta energía todos los días.",
+        "general": "Hay algo que mantenés en pie por costumbre, o por miedo a lo que pase si se cae. Puede ser una rutina, una idea sobre vos, un acuerdo. No hace falta tirarlo abajo hoy, pero sí mirarlo de frente."
+      }
+    },
+    {
+      "id": "estrella",
+      "numero": "XVII",
+      "nombre": "La Estrella",
+      "en_frase": "la Estrella",
+      "tono": "luminosa",
+      "claves": [
+        "esperanza",
+        "alivio",
+        "calma",
+        "confianza"
+      ],
+      "imagen": "img/17-estrella.jpg",
+      "pos1": {
+        "amor": "Si ese vínculo viene de un tiempo complicado, quizás esté entrando en una etapa más tranquila. La Estrella habla de alivio, de poder mostrarse sin defensas. Lo que se repara despacio suele quedar más firme.",
+        "decision": "La Estrella pide decidir desde la confianza y no desde el miedo. Es posible que tengas más claro de lo que creés hacia dónde querés ir. Si una opción te da calma cuando la imaginás, ese dato vale.",
+        "trabajo": "Una mujer vierte agua sobre la tierra y sobre un estanque, sin apuro, bajo un cielo con ocho estrellas. Es una buena imagen para un proyecto que necesita constancia más que golpes de efecto. Lo que regás de a poco crece.",
+        "general": "La Estrella es la carta del respiro: el momento en que se puede bajar la guardia. Puede que estés recuperando algo de calma o de confianza en lo que viene. No hace falta tenerlo todo resuelto para sentir que el rumbo es bueno."
+      },
+      "pos2": {
+        "amor": "¿Te cuesta creer que algo bueno pueda durar en esa relación? A veces la desconfianza llega antes que los motivos.",
+        "decision": "Es posible que estés esperando una señal perfecta antes de moverte. La esperanza ayuda, pero también se alimenta con pasos concretos.",
+        "trabajo": "Un sueño que no te animás a nombrar, por miedo a que suene exagerado, puede estar frenando el impulso. Decirlo en voz alta es la primera forma de tomarlo en serio.",
+        "general": "Tal vez cueste aceptar que las cosas pueden ir bien. Después de mucho tiempo en guardia, la calma también incomoda."
+      }
+    },
+    {
+      "id": "luna",
+      "numero": "XVIII",
+      "nombre": "La Luna",
+      "en_frase": "la Luna",
+      "tono": "abierta",
+      "claves": [
+        "confusión",
+        "intuición",
+        "miedos",
+        "lo que no está claro"
+      ],
+      "imagen": "img/18-luna.jpg",
+      "pos1": {
+        "amor": "Si en ese vínculo hay cosas que no terminás de entender, la Luna habla de esa niebla. Bajo su luz, un perro y un lobo aúllan igual y cuesta distinguir cuál es cuál. Antes de sacar conclusiones, conviene preguntar en vez de suponer.",
+        "decision": "La Luna pide no decidir en medio de la niebla. Es posible que te falte información, o que el miedo esté agrandando algunas opciones. Con más luz, lo mismo suele verse distinto.",
+        "trabajo": "Cuando en el trabajo hay señales confusas (rumores, mensajes ambiguos, planes que cambian), aparece la Luna. Si te toca eso, separá lo que sabés de lo que imaginás. Lo que no está claro todavía no es un hecho.",
+        "general": "Un camino sale del agua y pasa entre dos torres hasta perderse a lo lejos, alumbrado solo por la luna. Puede que estés en una etapa de más preguntas que respuestas. Caminar despacio también es avanzar."
+      },
+      "pos2": {
+        "amor": "Puede que estés llenando con miedo los espacios que esa relación deja en blanco. Lo que se imagina de noche suele ser más oscuro que lo que pasa de día.",
+        "decision": "¿Cuánto de tu duda viene de los hechos y cuánto de un miedo viejo? Ponerle nombre a lo que asusta lo achica.",
+        "trabajo": "Una pregunta que no hiciste puede estar alimentando la inseguridad. Aclarar una sola cosa a veces despeja bastante.",
+        "general": "Tal vez estés desconfiando de tu intuición justo cuando más la necesitás. El cangrejo que sale del agua es eso: algo que viene de adentro y pide ser mirado."
+      }
+    },
+    {
+      "id": "sol",
+      "numero": "XIX",
+      "nombre": "El Sol",
+      "en_frase": "el Sol",
+      "tono": "luminosa",
+      "claves": [
+        "claridad",
+        "alegría",
+        "vitalidad",
+        "mostrarse"
+      ],
+      "imagen": "img/19-sol.jpg",
+      "pos1": {
+        "amor": "Si ese vínculo está en un buen momento, el Sol lo ilumina sin vueltas: hay lugar para la risa, la confianza, las cosas dichas de frente. Cuando algo funciona, también conviene decirlo en voz alta.",
+        "decision": "El Sol pide decidir a plena luz, con todo a la vista. Es posible que la opción más clara sea también la más simple. Si algo te entusiasma de verdad, ese entusiasmo es información.",
+        "trabajo": "Cuando un trabajo empieza a dar resultados y otros lo notan, el Sol acompaña. Puede ser un buen momento para mostrar lo que hiciste sin achicarlo. El reconocimiento también se pide.",
+        "general": "Un chico monta un caballo blanco bajo un sol enorme, con girasoles asomando detrás de una pared. Puede que estés en una etapa con más energía y más ganas de mostrarte. Disfrutarla sin buscarle la trampa también vale."
+      },
+      "pos2": {
+        "amor": "Tanta luz a veces deja poco lugar para lo que no anda bien. ¿Hay algo en esa relación que no se dice para no arruinar el buen momento?",
+        "decision": "Es posible que estés viendo solo el lado luminoso de una opción. Mirar también las sombras no le quita brillo: la vuelve más real.",
+        "trabajo": "Detrás del cansancio puede haber una exigencia de estar siempre bien, siempre arriba. Nadie brilla todos los días.",
+        "general": "Tal vez te cueste mostrarte tal como sos, por miedo a ocupar demasiado lugar. El Sol sale sin pedir permiso."
+      }
+    },
+    {
+      "id": "juicio",
+      "numero": "XX",
+      "nombre": "El Juicio",
+      "en_frase": "el Juicio",
+      "tono": "abierta",
+      "claves": [
+        "llamado",
+        "despertar",
+        "balance",
+        "renacer"
+      ],
+      "imagen": "img/20-juicio.jpg",
+      "pos1": {
+        "amor": "Si ese vínculo viene pidiendo una conversación de fondo, el Juicio habla de ese llamado. Mirar lo vivido con honestidad, sin buscar culpables, puede abrir otra etapa.",
+        "decision": "El Juicio pide hacer un balance antes de elegir: qué aprendiste, qué no querés repetir. Es posible que la respuesta esté en algo que ya viviste. Hay decisiones que se sienten como un despertar.",
+        "trabajo": "Cuando una vocación vieja vuelve a tocar la puerta, aparece esta carta. Puede ser una idea que dejaste en pausa o algo que siempre quisiste hacer. Escuchar ese llamado no obliga a dejar todo, pero sí a tomarlo en serio.",
+        "general": "Un ángel toca la trompeta y, abajo, varias figuras abren los brazos hacia el cielo. Puede que estés en un momento de despertar: ver con otros ojos algo que dabas por sentado. Lo que se vuelve consciente se puede cambiar."
+      },
+      "pos2": {
+        "amor": "¿Hay un reproche viejo que sigue pesando en esa relación? Perdonar no es olvidar, pero libera lugar.",
+        "decision": "Puede que te estés juzgando con dureza por decisiones pasadas. Lo que hiciste con lo que sabías en ese momento merece otra mirada.",
+        "trabajo": "Un llamado que no estás escuchando puede ser lo que frena: algo que querés hacer y postergás por miedo a empezar tarde. El momento suele pesar menos de lo que se cree.",
+        "general": "Tal vez estés esperando que otros te den el visto bueno para cambiar. El llamado de esta carta es interno: nadie más puede contestarlo."
+      }
+    },
+    {
+      "id": "mundo",
+      "numero": "XXI",
+      "nombre": "El Mundo",
+      "en_frase": "el Mundo",
+      "tono": "luminosa",
+      "claves": [
+        "ciclo completo",
+        "integración",
+        "plenitud",
+        "cierre logrado"
+      ],
+      "imagen": "img/21-mundo.jpg",
+      "pos1": {
+        "amor": "Si ese vínculo llegó a un punto de madurez, el Mundo habla de eso: una etapa que se completa y algo construido que se sostiene. Vale reconocer el camino hecho.",
+        "decision": "El Mundo pide mirar el panorama completo antes de elegir. Es posible que estés cerrando un ciclo y que la decisión sea, en el fondo, hacia dónde va el próximo. Terminar bien algo también abre puertas.",
+        "trabajo": "Cuando un proyecto se termina y queda bien hecho, aparece el Mundo. Puede ser momento de entregar, presentar o mostrar lo que hiciste. Antes de saltar a lo siguiente, conviene registrar lo logrado.",
+        "general": "Una figura baila dentro de una corona de laurel, con cuatro animales mirando desde las esquinas. Puede que estés cerca de completar algo importante, o que ya lo hayas hecho. Es la última carta de los Arcanos Mayores y también la puerta a un ciclo nuevo."
+      },
+      "pos2": {
+        "amor": "¿Hay algo en esa relación que se cerró y todavía no celebraste ni despediste? Los finales bien vividos dejan más lugar.",
+        "decision": "Puede que te cueste dar algo por terminado porque siempre falta un detalle. Lo perfecto puede esperar; lo cumplido ya está.",
+        "trabajo": "Un logro que no te reconociste puede estar detrás de la sensación de estancamiento. Seguir de largo sin registrarlo cansa.",
+        "general": "Tal vez estés esperando que todo cierre a la perfección para sentirte en paz. El Mundo sugiere que la plenitud también se arma con lo que ya hay."
+      }
+    }
+  ],
+  "conectores": {
+    "luminosa": {
+      "luminosa": [
+        "Debajo, {carta2_frase} empuja hacia el mismo lado.",
+        "Lo que no se ve acompaña: aparece {carta2_frase}.",
+        "Y por debajo, {carta2_frase} sostiene ese mismo tono."
+      ],
+      "abierta": [
+        "Debajo, {carta2_frase} deja una pregunta abierta.",
+        "Lo oculto es menos nítido: ahí está {carta2_frase}.",
+        "Por debajo de eso, {carta2_frase} pide mirar con más calma."
+      ],
+      "aspera": [
+        "Pero no todo está a la vista. Debajo aparece {carta2_frase}.",
+        "Debajo de esa superficie, {carta2_frase} muestra algo más áspero.",
+        "Lo que no se ve tiene otro peso: ahí está {carta2_frase}."
+      ]
+    },
+    "abierta": {
+      "luminosa": [
+        "Debajo, {carta2_frase} trae algo más claro.",
+        "Por debajo de la duda, {carta2_frase} deja ver algo de luz.",
+        "Más hondo, aparece {carta2_frase} con un tono más liviano."
+      ],
+      "abierta": [
+        "Debajo, {carta2_frase} agrega otra capa.",
+        "Lo oculto sigue en el mismo terreno: aparece {carta2_frase}.",
+        "Y un poco más hondo, {carta2_frase} abre otra pregunta."
+      ],
+      "aspera": [
+        "Debajo, {carta2_frase} muestra algo más difícil de mirar.",
+        "Lo que no se ve se pone más áspero: aparece {carta2_frase}.",
+        "Un poco más hondo, {carta2_frase} pide atención."
+      ]
+    },
+    "aspera": {
+      "luminosa": [
+        "Debajo del ruido, {carta2_frase} muestra algo más quieto.",
+        "Aunque arriba se mueva todo, {carta2_frase} señala lo que sigue en pie.",
+        "Por debajo, {carta2_frase} trae un poco de aire."
+      ],
+      "abierta": [
+        "Debajo de eso, {carta2_frase} invita a mirar con más calma.",
+        "Lo oculto baja un poco el tono: aparece {carta2_frase}.",
+        "Por debajo de la tensión, {carta2_frase} deja una pregunta."
+      ],
+      "aspera": [
+        "Y debajo, {carta2_frase} insiste en lo mismo.",
+        "Lo que no se ve va en la misma línea: aparece {carta2_frase}.",
+        "Un poco más hondo, {carta2_frase} vuelve sobre el mismo punto."
+      ]
+    }
+  }
+}

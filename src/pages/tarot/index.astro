@@ -1,0 +1,18 @@
+---
+import Base from '../../layouts/Base.astro';
+import Head from './_Head.astro';
+---
+<Head><Base title="Tres cartas" disableMeasurement={true}>
+  <div id="tarot" class="tarot-shell" aria-busy="true">
+    <p id="prueba" hidden></p>
+    <div id="pantallas"></div>
+    <p id="estado-vivo" class="sr-only" aria-live="polite" aria-atomic="true"></p>
+    <details id="panel-prueba" hidden>
+      <summary></summary>
+      <select aria-label="Resultado del próximo pago simulado"></select>
+    </details>
+    <p id="credito" hidden></p>
+    <aside id="aviso"></aside>
+  </div>
+  <script is:inline type="module" src="/tarot/js/app.js"></script>
+</Base></Head>
