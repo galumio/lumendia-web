@@ -1,0 +1,7 @@
+---
+// Capture the normal layout render, preserving Astro's shared assets and scripts.
+// Base has no head slot; this page-local adapter adds metadata without changing it.
+const html = await Astro.slots.render('default');
+const withHead = html.replace('<title>Tres cartas | Lumendia</title>', '<title>Tres cartas · Lumendia</title>').replace('</head>', '<meta name="robots" content="noindex"><link rel="stylesheet" href="/tarot/tarot.css"></head>');
+---
+<Fragment set:html={withHead} />

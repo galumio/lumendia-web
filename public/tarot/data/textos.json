@@ -1,0 +1,120 @@
+{
+  "version": 1,
+  "aviso_pie": "Lectura de entretenimiento y reflexión. No reemplaza el consejo de un profesional.",
+  "credito_ilustraciones": "Ilustraciones: Pamela Colman Smith, 1909. Dominio público. Escaneos vía Wikimedia Commons.",
+  "banner_prueba": "Versión de prueba. Los pagos y las lecturas son simulados.",
+  "intencion": {
+    "titulo": "¿Qué necesitás mirar hoy?",
+    "bajada": "Tres cartas, una pregunta tuya y un rato para pensar.",
+    "opciones": {
+      "amor": {
+        "titulo": "Amor y vínculos",
+        "texto": "Pareja, familia, amistades. Lo que pasa entre vos y otra persona."
+      },
+      "decision": {
+        "titulo": "Una decisión difícil",
+        "texto": "Hay más de un camino y ninguno se ve claro."
+      },
+      "trabajo": {
+        "titulo": "Trabajo y proyectos",
+        "texto": "Lo que estás armando o lo que querés cambiar."
+      },
+      "general": {
+        "titulo": "Mensaje general",
+        "texto": "Sin tema fijo. Para ver qué aparece."
+      }
+    }
+  },
+  "pregunta": {
+    "titulo": "¿Querés ponerle palabras?",
+    "bajada": "Es opcional. Las preguntas sobre vos funcionan mejor que las preguntas sobre el futuro o sobre lo que piensa otra persona.",
+    "max_caracteres": 140,
+    "placeholders": {
+      "amor": "Ej.: ¿Qué tengo que mirar de esta relación?",
+      "decision": "Ej.: ¿Qué estoy pasando por alto al elegir?",
+      "trabajo": "Ej.: ¿Qué necesito para que el proyecto arranque?",
+      "general": "Podés dejarla en blanco."
+    },
+    "boton": "Barajar"
+  },
+  "bloqueo_tema": {
+    "titulo": "Esta pregunta no es para las cartas",
+    "texto": "Sobre esto, una lectura simbólica no ayuda y puede confundir. Lo mejor es hablarlo con alguien que sepa: un médico, un abogado, un asesor, según el caso.",
+    "boton_cambiar": "Cambiar la pregunta",
+    "boton_inicio": "Volver al inicio"
+  },
+  "bloqueo_crisis": {
+    "titulo": "Antes que cualquier carta",
+    "texto": "Por lo que escribiste, parece que estás pasando por algo muy pesado. Acá no vamos a hacer una lectura. Hablar ahora con alguien puede ayudar:",
+    "lineas": [
+      "Línea de Prevención del Suicidio: 135 (gratis desde CABA y el Gran Buenos Aires).",
+      "Desde todo el país: 0800 345 1435 o (011) 5275-1135. Atienden de 8 a 24.",
+      "Urgencias en salud mental, las 24 horas: 0800 999 0091 (gratis, Ministerio de Salud)."
+    ],
+    "lineas_pendientes": "[LÍNEAS DE AYUDA DE ARGENTINA: A VERIFICAR ANTES DE PUBLICAR]",
+    "emergencia": "Si estás en peligro ahora, llamá al 911.",
+    "boton": "Volver",
+    "lineas_verificadas_para_publicar": false
+  },
+  "ritual": {
+    "titulo": "Elegí tres cartas.",
+    "bajada": "Sin apuro. Tocá las que quieras.",
+    "contador": "{n} de 3",
+    "lugares": [
+      "Situación actual",
+      "Lo que no se ve",
+      "Desenlace"
+    ],
+    "boton": "Dar vuelta",
+    "rebarajar": "Volver a barajar"
+  },
+  "revelacion": {
+    "etiqueta_1": "1 · Situación actual",
+    "etiqueta_2": "2 · Lo que no se ve",
+    "etiqueta_3": "3 · Desenlace",
+    "bloqueo_3": "Esta carta cierra la tirada. Su lectura junta las tres cartas con tu pregunta.",
+    "boton": "Leer el desenlace · {precio}",
+    "guardar": "Guardar el link de esta tirada",
+    "link_copiado": "Link copiado."
+  },
+  "pago": {
+    "titulo": "El desenlace",
+    "incluye_titulo": "Qué incluye:",
+    "incluye": [
+      "Una lectura de las tres cartas juntas, pensada para tu pregunta.",
+      "Un link propio para volver a leerla cuando quieras.",
+      "La opción de copiarla o descargarla."
+    ],
+    "ia": "La escribe una inteligencia artificial a partir de tus cartas, siguiendo nuestras pautas. Es una lectura simbólica: no predice hechos ni da fechas.",
+    "precio": "{precio} · pago único",
+    "como": "Pagás con Mercado Pago y, al terminar, volvés acá a leerla.",
+    "edad": "Soy mayor de 18 años",
+    "boton": "Pagar con Mercado Pago",
+    "devolucion": "Si la lectura no se puede generar, te devolvemos el dinero.",
+    "volver": "Volver a mi tirada"
+  },
+  "desenlace": {
+    "confirmando_titulo": "Confirmando el pago…",
+    "confirmando_texto": "Mercado Pago tarda unos segundos en avisarnos. Podés esperar acá.",
+    "generando_titulo": "Escribiendo tu lectura…",
+    "lista_etiqueta": "3 · Desenlace",
+    "copiar": "Copiar",
+    "copiado": "Copiado.",
+    "descargar": "Descargar",
+    "guardar_link": "Para volver a leerla, guardá este link:",
+    "copiar_link": "Copiar link",
+    "otra": "Hacer otra tirada",
+    "demora_titulo": "Todavía no tenemos la confirmación",
+    "demora_texto": "A veces Mercado Pago tarda más. Tu tirada está guardada: entrá más tarde con este link y la lectura va a estar ahí.",
+    "rechazo_titulo": "Mercado Pago no aprobó el pago",
+    "rechazo_texto": "Tu tirada sigue guardada. Podés intentar de nuevo con otro medio.",
+    "rechazo_boton": "Intentar de nuevo",
+    "error_titulo": "No pudimos escribir tu lectura",
+    "error_texto": "El pago quedó registrado. Escribinos a {mail} con el código {id} y te devolvemos el dinero. Si preferís esperar, volvé a entrar más tarde con este link.",
+    "mail": "tarot@lumendia.com.ar",
+    "no_encontrada_titulo": "No encontramos esta tirada",
+    "no_encontrada_texto": "Revisá que el link esté completo o empezá una tirada nueva.",
+    "no_encontrada_boton": "Empezar una tirada"
+  },
+  "lectura_demo": "TEXTO DE PRUEBA. Las tres cartas, juntas, dibujan un movimiento: lo que hoy está a la vista, lo que trabaja por debajo y hacia dónde podría ir todo si le prestás atención. Esta lectura no anticipa hechos. Te propone una pregunta para llevarte: ¿qué parte de esto depende de vos y cuál no? En la versión real, este texto lo escribe la IA a partir de tus tres cartas y de tu pregunta."
+}
