@@ -1,0 +1,33 @@
+{
+  "name": "tarot-lumendia",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-10",
+  "workers_dev": true,
+  "vars": {
+    "PRECIO_ARS": "2500",
+    "MODO_PRUEBA": "1",
+    "FRONT_URL": "http://localhost:4321",
+    "CORS_ORIGIN": "http://localhost:4321,http://127.0.0.1:4321"
+  },
+  "d1_databases": [
+    { "binding": "DB", "database_name": "tarot-prueba", "database_id": "COMPLETAR_ID_D1_PRUEBA", "migrations_dir": "migrations" }
+  ],
+  "ratelimits": [
+    { "name": "LIMITE_CREAR", "namespace_id": "2201", "simple": { "limit": 10, "period": 60 } },
+    { "name": "LIMITE_LEER", "namespace_id": "2202", "simple": { "limit": 60, "period": 60 } }
+  ],
+  "env": {
+    "produccion": {
+      "workers_dev": false,
+      "routes": [{ "pattern": "lumendia.com.ar/api/tarot/*", "zone_name": "lumendia.com.ar" }],
+      "vars": { "PRECIO_ARS": "2500", "MODO_PRUEBA": "0", "FRONT_URL": "https://lumendia.com.ar", "CORS_ORIGIN": "" },
+      "d1_databases": [
+        { "binding": "DB", "database_name": "tarot", "database_id": "COMPLETAR_ID_D1_PRODUCCION", "migrations_dir": "migrations" }
+      ],
+      "ratelimits": [
+        { "name": "LIMITE_CREAR", "namespace_id": "2211", "simple": { "limit": 10, "period": 60 } },
+        { "name": "LIMITE_LEER", "namespace_id": "2212", "simple": { "limit": 60, "period": 60 } }
+      ]
+    }
+  }
+}

@@ -29,7 +29,7 @@ async function capture(n, theme) {
   }
   console.log(`OK pie dinámico 360px ${theme} ${n}: reserva ${reserva.padding}px, aviso ${reserva.aviso}px`);
 }
-async function start() { await page.goto(base + '/tarot/?rapido=1'); await visible('intencion'); }
+async function start() { await page.goto(base + '/tarot/?rapido=1&simulado=1'); await visible('intencion'); }
 async function choose() {
   await page.locator('.intenciones button').first().click(); await visible('pregunta');
   await page.locator('#pantalla-pregunta input').fill('¿Qué necesito mirar de esta relación?');
@@ -61,7 +61,7 @@ for (const theme of ['light', 'dark']) {
   await draw(); await capture('4-revelacion', theme);
   const id = new URL(page.url()).searchParams.get('id');
   const before = await page.locator('#pantalla-revelacion').innerText();
-  await page.goto(base + '/tarot/?id=' + id + '&status=approved&collection_status=approved'); await visible('revelacion');
+  await page.goto(base + '/tarot/?simulado=1&id=' + id + '&status=approved&collection_status=approved'); await visible('revelacion');
   assert.equal(await page.locator('#pantalla-revelacion').innerText(), before);
   await page.getByRole('button', { name: /Leer el desenlace/ }).click(); await capture('5-pago', theme);
   assert.equal(await page.getByRole('button', { name: 'Pagar con Mercado Pago', exact: true }).isDisabled(), true);
@@ -99,7 +99,7 @@ await page.locator('#pantalla-pregunta input').fill('No quiero vivir más.'); aw
 assert.equal(await page.locator('#pantallas .carta').count(), 0);
 assert.equal(await page.locator('#pantalla-bloqueo a[href^="tel:"]').count(), 5);
 await page.getByRole('button', { name: 'Volver', exact: true }).click(); await visible('intencion');
-await page.goto(base + '/tarot/?id=no-existe'); await page.getByRole('heading', { name: 'No encontramos esta tirada' }).waitFor();
+await page.goto(base + '/tarot/?simulado=1&id=no-existe'); await page.getByRole('heading', { name: 'No encontramos esta tirada' }).waitFor();
 assert.deepEqual(imagenes, []); assert.deepEqual(errores, []);
 console.log('OK bloqueos, teléfonos, ID inexistente, cero peticiones de láminas y cero errores de consola');
 await writeFile(new URL('../../.local/tarot/browser-result.txt', import.meta.url), 'OK: 2 temas a 360px, 12 capturas, 5 resultados de pago, restauración, URL falsificada, checkbox, descarga, portapapeles, bloqueos, teléfonos, noindex, sin overflow, sin errores de consola ni peticiones de láminas.\n');
