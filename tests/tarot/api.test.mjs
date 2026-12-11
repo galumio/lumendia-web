@@ -6,7 +6,7 @@ globalThis.location = { origin: 'https://example.test', href: 'https://example.t
 globalThis.fetch = async url => ({ ok: true, json: async () => JSON.parse(await readFile(new URL('../../public' + url, import.meta.url), 'utf8')) });
 let ahora = 1000000;
 Date.now = () => ahora;
-const api = await import('../../public/tarot/js/api.js');
+const api = await import('../../public/tarot/js/api-simulada.js');
 const datos = { intencion: 'general', pregunta: '', cartas: ['loco', 'mago', 'sacerdotisa'] };
 // IDs come from the fixture so this test follows the real catalog.
 const cards = await fetch('/tarot/data/cards.json').then(r => r.json());

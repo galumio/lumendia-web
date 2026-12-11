@@ -5,7 +5,7 @@ const browser = await chromium.launch({ channel: process.platform === 'win32' ? 
 const context = await browser.newContext({ viewport: { width: 360, height: 800 } });
 const page = await context.newPage();
 for (const theme of ['light', 'dark']) {
-  await page.goto('http://127.0.0.1:4382/tarot/');
+  await page.goto('http://127.0.0.1:4382/tarot/?simulado=1');
   await page.locator('.intenciones button').first().waitFor();
   if (await page.locator('html').getAttribute('data-theme') !== theme) await page.locator('#theme').click();
   for (const step of ['intencion', 'pregunta', 'ritual', 'revelacion', 'pago']) {

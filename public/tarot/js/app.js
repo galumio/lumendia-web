@@ -1,4 +1,3 @@
-import * as api from './api.js';
 import { evaluarPregunta } from './filtro.js';
 import { armarTextoGratis } from './motor.js';
 import { configurarCartas, dibujarCarta } from './carta.js';
@@ -8,6 +7,17 @@ const pantallas = document.querySelector('#pantallas');
 const vivo = document.querySelector('#estado-vivo');
 let datos, textos, config, intencion = 'general', pregunta = '', seleccion = [], tirada, timer, epoch = 0;
 const params = new URL(location.href).searchParams;
+const simulado = params.get('simulado') === '1' && ['127.0.0.1', 'localhost'].includes(location.hostname);
+const api = await import(simulado ? './api-simulada.js' : './api.js');
+function urlLocal(id) {
+  const url = new URL('/tarot/', location.origin);
+  if (id) url.searchParams.set('id', id);
+  if (params.get('rapido') === '1') url.searchParams.set('rapido', '1');
+  if (simulado) url.searchParams.set('simulado', '1');
+  return url;
+}
+// Ningún parámetro de retorno de Mercado Pago se utiliza para decidir el estado.
+history.replaceState(null, '', urlLocal(params.get('id')));
 const timeout = params.get('rapido') === '1' ? 15000 : 120000;
 const nodo = (tag, texto, clase) => { const e = document.createElement(tag); if (texto != null) e.textContent = texto; if (clase) e.className = clase; return e; };
 const sustituir = (s, valores) => s.replace(/\{(\w+)\}/g, (m, k) => valores[k] ?? m);
@@ -18,7 +28,7 @@ function boton(texto, accion, secundario = false) {
   b.addEventListener('click', async () => {
     if (b.disabled) return;
     b.disabled = true;
-    try { await accion(b); } catch { fallo(); } finally { if (b.isConnected && !b.dataset.bloqueado) b.disabled = false; }
+    try { await accion(b); } catch (error) { fallo(error, () => accion(b)); } finally { if (b.isConnected && !b.dataset.bloqueado) b.disabled = false; }
   });
   return b;
 }
@@ -35,7 +45,7 @@ function pantalla(nombre, titulo, bajada) {
 }
 function inicio() {
   pregunta = ''; seleccion = []; tirada = null;
-  const url = new URL('/tarot/', location.origin); if (params.get('rapido') === '1') url.searchParams.set('rapido', '1'); history.replaceState(null, '', url);
+  history.replaceState(null, '', urlLocal());
   const s = pantalla('intencion', textos.intencion.titulo, textos.intencion.bajada);
   const opciones = nodo('div', null, 'intenciones');
   for (const [id, opcion] of Object.entries(textos.intencion.opciones)) {
@@ -55,19 +65,18 @@ function preguntar() {
   form.addEventListener('submit', e => { e.preventDefault(); seguir(); });
   form.append(input, contador, boton(t.boton, seguir)); s.append(form);
 }
-function telefonos(texto) {
+function telefonos(linea) {
   const p = nodo('p');
-  const patron = /0800[ -]?\d{3}[ -]?\d{4}|\(011\)\s?\d{4}-\d{4}|\b135\b|\b911\b/g;
-  let desde = 0;
-  for (const m of texto.matchAll(patron)) { p.append(document.createTextNode(texto.slice(desde, m.index))); const a = nodo('a', m[0]); a.href = 'tel:' + m[0].replace(/\D/g, ''); p.append(a); desde = m.index + m[0].length; }
-  p.append(document.createTextNode(texto.slice(desde))); return p;
+  if (linea.tel) { const a = nodo('a', linea.texto); a.href = 'tel:' + linea.tel; p.append(a); }
+  else p.textContent = linea.texto;
+  return p;
 }
 function bloqueo(tipo) {
   const t = textos['bloqueo_' + tipo], s = pantalla('bloqueo', t.titulo, t.texto);
   // Remove old card screens entirely for a crisis, including from the accessibility tree.
   if (tipo === 'crisis') {
     for (const other of [...pantallas.children]) if (other !== s) other.remove();
-    for (const linea of t.lineas.length ? t.lineas : [t.lineas_pendientes]) s.append(telefonos(linea));
+    for (const linea of t.lineas.length ? t.lineas : [{ texto: t.lineas_pendientes }]) s.append(telefonos(linea));
     s.append(telefonos(t.emergencia), boton(t.boton, inicio));
   } else s.append(boton(t.boton_cambiar, preguntar), boton(t.boton_inicio, inicio, true));
 }
@@ -87,10 +96,11 @@ function ritual() {
   });
   const contador = nodo('p', sustituir(t.contador, { n: 1 }), 'contador'); contador.setAttribute('aria-live', 'polite');
   const mazo = nodo('div', null, 'mazo');
+  let creada;
   const darVuelta = boton(t.boton, async () => {
-    const { id } = await api.crearTirada({ intencion, pregunta, cartas: seleccion });
-    const url = new URL('/tarot/', location.origin); url.searchParams.set('id', id); if (params.get('rapido') === '1') url.searchParams.set('rapido', '1'); history.replaceState(null, '', url);
-    tirada = await api.obtenerTirada(id); revelacion();
+    creada ??= await api.crearTirada({ intencion, pregunta, cartas: seleccion });
+    history.replaceState(null, '', urlLocal(creada.id));
+    tirada = await api.obtenerTirada(creada.id); revelacion();
   }); darVuelta.hidden = true;
   const cartas = [...datos.cartas];
   for (let i = cartas.length - 1; i > 0; i--) { const j = entero(i + 1); [cartas[i], cartas[j]] = [cartas[j], cartas[i]]; }
@@ -125,7 +135,7 @@ function linkGuardado(s, completo = false) {
   if (completo) { s.append(nodo('p', textos.desenlace.guardar_link)); const a = nodo('a', enlace()); a.href = enlace(); a.className = 'enlace-tirada'; s.append(a); }
   s.append(boton(completo ? textos.desenlace.copiar_link : textos.revelacion.guardar, b => copiar(enlace(), textos.revelacion.link_copiado, b), true));
 }
-function enlace() { return new URL('/tarot/?id=' + tirada.id, location.origin).href; }
+function enlace() { return urlLocal(tirada.id).href; }
 function revelacion() {
   const s = pantalla('revelacion', tituloTirada());
   const gratis = armarTextoGratis(tirada, datos), lecturas = nodo('div', null, 'lecturas');
@@ -146,7 +156,7 @@ function pago() {
     const { url } = await api.iniciarPago(tirada.id);
     // Simulated navigation stays in-document so private/storage-blocked sessions also work.
     const destino = new URL(url, location.origin);
-    if (destino.origin === location.origin && destino.pathname === '/tarot/') { history.replaceState(null, '', destino); await restaurar(tirada.id); }
+    if (simulado && destino.origin === location.origin && destino.pathname === '/tarot/') { history.replaceState(null, '', urlLocal(tirada.id)); await restaurar(tirada.id); }
     else location.assign(destino.href);
   }); pagar.disabled = true; check.addEventListener('change', () => { pagar.disabled = !check.checked; });
   s.append(label, pagar, boton(t.volver, revelacion, true));
@@ -166,6 +176,7 @@ function estado(tipo) {
   if (tipo === 'rechazo') s.append(boton(t.rechazo_boton, pago));
   if (tipo === 'no_encontrada') s.append(boton(t.no_encontrada_boton, inicio));
   if (['demora', 'error'].includes(tipo)) linkGuardado(s, true);
+  if (tipo === 'demora') s.append(nodo('p', t.demora_reintentar_texto), boton(t.demora_reintentar_boton, pago));
   return s;
 }
 async function restaurar(id) {
@@ -184,17 +195,22 @@ async function restaurar(id) {
     if (!['confirmando', 'generando'].includes(tirada.estado)) { estado('no_encontrada'); return; }
     if (Date.now() - inicioConsulta >= timeout) { estado('demora'); return; }
     if (anterior !== tirada.estado) { estado(tirada.estado); anterior = tirada.estado; }
-    timer = setTimeout(() => consultar().catch(fallo), 3000);
+    timer = setTimeout(() => consultar().catch(error => fallo(error, () => restaurar(id))), 3000);
   }
   await consultar();
 }
-function fallo() {
-  if (!textos) { root.setAttribute('aria-busy', 'false'); return; }
-  const s = pantalla('error-local', textos.desenlace.no_encontrada_titulo, textos.desenlace.no_encontrada_texto); s.append(boton(textos.desenlace.no_encontrada_boton, inicio));
+function fallo(error, reintentar = () => restaurar(new URL(location.href).searchParams.get('id'))) {
+  root.setAttribute('aria-busy', 'false');
+  if (error?.status === 422 && ['tema', 'crisis'].includes(error.datos?.resultado)) { bloqueo(error.datos.resultado); return; }
+  if (error?.status === 409 && tirada?.id) { restaurar(tirada.id).catch(e => fallo(e)); return; }
+  const t = textos?.errores || { red_titulo: 'No pudimos conectarnos', red_texto: 'Revisá tu conexión y probá de nuevo.', red_boton: 'Probar de nuevo' };
+  const s = pantalla('error-local', t.red_titulo, error?.status === 429 ? t.limite_texto : t.red_texto);
+  s.append(boton(t.red_boton, reintentar));
 }
 async function iniciar() {
   const cargar = async ruta => { const r = await fetch(ruta); if (!r.ok) throw new Error('Datos'); return r.json(); };
-  [datos, textos, config] = await Promise.all([cargar('/tarot/data/cards.json'), cargar('/tarot/data/textos.json'), api.obtenerConfig()]);
+  [datos, textos] = await Promise.all([cargar('/tarot/data/cards.json'), cargar('/tarot/data/textos.json')]);
+  config = await api.obtenerConfig();
   configurarCartas(datos);
   const aviso = document.querySelector('#aviso');
   aviso.textContent = textos.aviso_pie;
@@ -204,7 +220,7 @@ async function iniciar() {
   new ResizeObserver(ajustarPie).observe(aviso);
   const banner = document.querySelector('#prueba'); banner.textContent = textos.banner_prueba; banner.hidden = !config.modo_prueba;
   const credito = document.querySelector('#credito'); credito.textContent = textos.credito_ilustraciones; credito.hidden = !datos.imagenes_activas;
-  const panel = document.querySelector('#panel-prueba'); panel.hidden = !config.modo_prueba;
+  const panel = document.querySelector('#panel-prueba'); panel.hidden = !simulado;
   panel.querySelector('summary').textContent = textos.banner_prueba;
   const select = panel.querySelector('select');
   for (const [valor, texto] of [['aprobado', textos.desenlace.lista_etiqueta], ['demora', textos.desenlace.demora_titulo], ['sin_confirmar', textos.desenlace.confirmando_titulo], ['rechazado', textos.desenlace.rechazo_titulo], ['error_ia', textos.desenlace.error_titulo]]) { const o = nodo('option', texto); o.value = valor; select.append(o); }
@@ -212,6 +228,6 @@ async function iniciar() {
   root.setAttribute('aria-busy', 'false');
   if (params.has('id')) await restaurar(params.get('id')); else inicio();
 }
-iniciar().catch(fallo);
+iniciar().catch(error => fallo(error, iniciar));
 
 

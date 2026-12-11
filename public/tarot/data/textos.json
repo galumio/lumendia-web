@@ -47,12 +47,28 @@
     "titulo": "Antes que cualquier carta",
     "texto": "Por lo que escribiste, parece que estás pasando por algo muy pesado. Acá no vamos a hacer una lectura. Hablar ahora con alguien puede ayudar:",
     "lineas": [
-      "Línea de Prevención del Suicidio: 135 (gratis desde CABA y el Gran Buenos Aires).",
-      "Desde todo el país: 0800 345 1435 o (011) 5275-1135. Atienden de 8 a 24.",
-      "Urgencias en salud mental, las 24 horas: 0800 999 0091 (gratis, Ministerio de Salud)."
+      {
+        "texto": "Línea de Prevención del Suicidio: 135 (gratis desde CABA y el Gran Buenos Aires).",
+        "tel": "135"
+      },
+      {
+        "texto": "Desde todo el país: 0800 345 1435. Atienden de 8 a 24.",
+        "tel": "08003451435"
+      },
+      {
+        "texto": "Desde todo el país, también: (011) 5275-1135. Atienden de 8 a 24.",
+        "tel": "01152751135"
+      },
+      {
+        "texto": "Urgencias en salud mental, las 24 horas: 0800 999 0091 (gratis, Ministerio de Salud).",
+        "tel": "08009990091"
+      }
     ],
     "lineas_pendientes": "[LÍNEAS DE AYUDA DE ARGENTINA: A VERIFICAR ANTES DE PUBLICAR]",
-    "emergencia": "Si estás en peligro ahora, llamá al 911.",
+    "emergencia": {
+      "texto": "Si estás en peligro ahora, llamá al 911.",
+      "tel": "911"
+    },
     "boton": "Volver",
     "lineas_verificadas_para_publicar": false
   },
@@ -114,7 +130,15 @@
     "mail": "tarot@lumendia.com.ar",
     "no_encontrada_titulo": "No encontramos esta tirada",
     "no_encontrada_texto": "Revisá que el link esté completo o empezá una tirada nueva.",
-    "no_encontrada_boton": "Empezar una tirada"
+    "no_encontrada_boton": "Empezar una tirada",
+    "demora_reintentar_texto": "Si no llegaste a completar el pago, podés volver a intentarlo.",
+    "demora_reintentar_boton": "Volver al pago"
   },
-  "lectura_demo": "TEXTO DE PRUEBA. Las tres cartas, juntas, dibujan un movimiento: lo que hoy está a la vista, lo que trabaja por debajo y hacia dónde podría ir todo si le prestás atención. Esta lectura no anticipa hechos. Te propone una pregunta para llevarte: ¿qué parte de esto depende de vos y cuál no? En la versión real, este texto lo escribe la IA a partir de tus tres cartas y de tu pregunta."
+  "lectura_demo": "TEXTO DE PRUEBA. Las tres cartas, juntas, dibujan un movimiento: lo que hoy está a la vista, lo que trabaja por debajo y hacia dónde podría ir todo si le prestás atención. Esta lectura no anticipa hechos. Te propone una pregunta para llevarte: ¿qué parte de esto depende de vos y cuál no? En la versión real, este texto lo escribe la IA a partir de tus tres cartas y de tu pregunta.",
+  "errores": {
+    "red_titulo": "No pudimos conectarnos",
+    "red_texto": "Revisá tu conexión y probá de nuevo. Tu tirada no se perdió.",
+    "red_boton": "Probar de nuevo",
+    "limite_texto": "Hiciste muchos intentos seguidos. Esperá un minuto y probá de nuevo."
+  }
 }
