@@ -45,7 +45,9 @@ export async function obtenerTirada(id, env, ctx, mp, generar) {
       WHERE id = ? AND estado = 'confirmando'
       AND (consulta_mp_en IS NULL OR consulta_mp_en < datetime('now', '-10 seconds'))`).bind(id).run();
     if (r.meta.changes) {
-      for (const p of await mp.buscar(id)) await procesarPago(p.id, env, ctx, mp, generar);
+      try {
+        for (const p of await mp.buscar(id)) await procesarPago(p.id, env, ctx, mp, generar);
+      } catch { console.log({ id }); }
       t = await buscar(id, env);
     }
   }
@@ -64,7 +66,7 @@ export async function iniciarPago(id, request, env, mp) {
     external_reference: id,
     back_urls: { success: retorno, failure: retorno, pending: retorno },
     ...(origin.startsWith('https://') ? { auto_return: 'approved' } : {}),
-    notification_url: `${new URL(request.url).origin}/api/tarot/webhook/mercadopago`,
+    notification_url: `${new URL(request.url).origin}/api/tarot/webhook/mercadopago?source_news=webhooks`,
     binary_mode: true,
     payment_methods: { excluded_payment_types: [{ id: 'ticket' }, { id: 'atm' }] },
     statement_descriptor: 'LUMENDIA',

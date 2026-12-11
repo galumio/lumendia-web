@@ -1,6 +1,6 @@
 const API = 'https://api.mercadopago.com';
 export function clienteMP(env, fetchImpl = fetch) {
-  async function consultar(path, body) {
+  async function consultar(path, body, permitirAusente = false) {
     if (!env.MP_ACCESS_TOKEN) throw new Error('Falta configuración de Mercado Pago');
     const response = await fetchImpl(API + path, {
       method: body ? 'POST' : 'GET',
@@ -9,12 +9,13 @@ export function clienteMP(env, fetchImpl = fetch) {
       signal: AbortSignal.timeout(15000)
     });
     // Nunca incluir respuesta, headers ni credenciales en errores o logs.
+    if (permitirAusente && response.status === 404) return null;
     if (!response.ok) throw new Error('Consulta a Mercado Pago fallida');
     return response.json();
   }
   return {
     preferencia: body => consultar('/checkout/preferences', body),
-    pago: id => consultar('/v1/payments/' + encodeURIComponent(id)),
+    pago: id => consultar('/v1/payments/' + encodeURIComponent(id), undefined, true),
     async buscar(id) {
       const pagos = [];
       let offset = 0;

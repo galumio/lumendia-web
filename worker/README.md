@@ -49,9 +49,9 @@ Checkout Pro usa `init_point` también con usuarios de prueba: así lo especific
 
 La preferencia excluye ticket/atm, usa modo binario, vence a los 30 minutos y fija el precio de `PRECIO_ARS`. El retorno conserva exactamente el origen permitido. `auto_return` se incluye solo con HTTPS. Si MP exige HTTPS para los retornos, usar el túnel descrito más abajo.
 
-El webhook usa únicamente `data.id` de la URL autenticada. Omite del manifest los pares ausentes y compara los 32 bytes del HMAC sin salida anticipada. Nunca confía en el estado, monto ni referencia enviados en el cuerpo. Consulta cada pago por su ID, también después de encontrarlo por búsqueda. Un fallo de MP produce HTTP 500 para habilitar su reintento.
+La `notification_url` apunta al origen del Worker e incluye `?source_news=webhooks` para recibir solo webhooks firmados, sin IPN. El webhook usa únicamente `data.id` de la URL autenticada. Omite del manifest los pares ausentes y compara los 32 bytes del HMAC sin salida anticipada. Nunca confía en el estado, monto ni referencia enviados en el cuerpo. Consulta cada pago por su ID, también después de encontrarlo por búsqueda. Si ese pago devuelve 404, registra solo `{ payment_id }` y responde 200 sin modificar D1. Los errores de red o 5xx siguen produciendo HTTP 500 en el webhook para habilitar su reintento. Si falla la conciliación al leer una tirada, registra solo `{ id }` y devuelve el estado actual con HTTP 200.
 
-Los dos UPDATE de reclamación del pago y la tirada se ejecutan en un batch transaccional. `changes()` condiciona el segundo al resultado del primero. La lectura se programa con `ctx.waitUntil` solo cuando ambos modifican una fila. La ventana de conciliación de 10 segundos se adquiere mediante un UPDATE condicional antes del fetch. Los tests envían webhooks simultáneos, además de repetirlos secuencialmente.
+Los dos UPDATE de reclamación del pago y la tirada se ejecutan en un batch transaccional. La condición `pago_id IS NULL` impide reclamar una tirada ya pagada, sin depender de `changes()` entre sentencias. La lectura se programa con `ctx.waitUntil` solo cuando ambos modifican una fila. La ventana de conciliación de 10 segundos se adquiere mediante un UPDATE condicional antes del fetch. Los tests envían webhooks simultáneos, además de repetirlos secuencialmente.
 
 `waitUntil` no es una cola durable: una interrupción del runtime después de reclamar un pago puede dejar una tirada en `generando`. Revisar esos casos manualmente; los duplicados no vuelven a generar. Esta etapa sigue el mecanismo pedido y no implementa recuperación automática ni reembolsos. Los pagos con nota `duplicado` se revisan y devuelven manualmente.
 
@@ -108,6 +108,14 @@ Remove-Variable claveWebhook
 La repetición debe conservar una fila por pago, una lectura e `intentos_ia = 1`. Un pago aprobado distinto para la misma tirada queda marcado como duplicado. No copiar claves a comandos versionados ni al PR.
 
 ## Frontend y alcance de la entrega
+
+**Nunca compilar ni publicar la biblioteca con `PUBLIC_TAROT_API` cargada.** Astro incorpora su valor al HTML generado y la biblioteca podría quedar apuntando al Worker de prueba. Antes de compilar, quitarla de la sesión de PowerShell y de cualquier archivo `.env` que la defina:
+
+```powershell
+Remove-Item Env:PUBLIC_TAROT_API -ErrorAction SilentlyContinue
+```
+
+Si ya se compiló con esa variable, volver a generar el build sin ella antes de cualquier publicación autorizada.
 
 `PUBLIC_TAROT_API` se inserta en un meta del head; sin variable usa `/api/tarot`. La simulación original solo se carga con `?simulado=1` en localhost o 127.0.0.1. En ese caso se conserva el parámetro en los links para permitir recargar el mock; en la API real la limpieza deja únicamente `id` y, si existía, `rapido`. El panel de escenarios solo aparece con el mock; el banner depende de `modo_prueba`.
 

@@ -2,6 +2,7 @@ import { generarLectura } from './lectura.js';
 
 export async function procesarPago(paymentId, env, ctx, mp, generar = generarLectura) {
   const pago = await mp.pago(String(paymentId));
+  if (pago === null) { console.log({ payment_id: String(paymentId) }); return; }
   if (String(pago.id) !== String(paymentId)) throw new Error('ID de pago inesperado');
   const t = await env.DB.prepare('SELECT * FROM tiradas WHERE id = ?').bind(pago.external_reference ?? '').first();
   if (!t) { console.log({ payment_id: String(paymentId) }); return; }
@@ -19,14 +20,12 @@ export async function procesarPago(paymentId, env, ctx, mp, generar = generarLec
       console.log({ id: t.id, payment_id: String(paymentId) });
       return;
     }
-    // D1 batch es transaccional. changes() enlaza el segundo UPDATE al primero:
-    // ningún replay ni ejecución concurrente puede reclamar dos veces la lectura.
+    // D1 batch es transaccional. pago_id IS NULL evita reclamar una tirada ya pagada.
     const [p, tirada] = await env.DB.batch([
       env.DB.prepare(`UPDATE pagos SET procesado = 1, actualizado_en = datetime('now')
         WHERE payment_id = ? AND procesado = 0`).bind(String(paymentId)),
       env.DB.prepare(`UPDATE tiradas SET estado = 'generando', pago_id = ?, actualizada_en = datetime('now')
-        WHERE id = ? AND estado IN ('pendiente_pago','confirmando','rechazado') AND pago_id IS NULL
-        AND changes() = 1`).bind(String(paymentId), t.id)
+        WHERE id = ? AND estado IN ('pendiente_pago','confirmando','rechazado') AND pago_id IS NULL`).bind(String(paymentId), t.id)
     ]);
     if (!p.meta.changes) return;
     if (!tirada.meta.changes) {

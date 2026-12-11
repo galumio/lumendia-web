@@ -71,7 +71,7 @@ test('2. preferencia usa precio del entorno y conserva ambos orígenes locales',
     const esperado = origin.startsWith('http:') ? origin : s.env.FRONT_URL;
     for (const url of Object.values(body.back_urls)) assert.equal(url, `${esperado}/tarot/?id=${id}`);
     assert.equal(body.auto_return, undefined); assert.equal(body.statement_descriptor, 'LUMENDIA');
-    assert.equal(body.notification_url, 'https://worker.example.test/api/tarot/webhook/mercadopago');
+    assert.equal(body.notification_url, 'https://worker.example.test/api/tarot/webhook/mercadopago?source_news=webhooks');
     assert.ok(Math.abs(Date.parse(body.expiration_date_to) - Date.now() - 1800000) < 2000);
     assert.equal(body.expires, true); assert.equal((await s.fila(id)).precio_ars, 3100);
   }
@@ -185,6 +185,32 @@ test('estados informativos y pagos ajenos no desbloquean; fallo MP devuelve 500'
   s.agregar('no-existe', '102'); assert.equal((await s.webhook('102')).status,200); assert.equal(await s.pagoFila('102'),null);
   const n = s.calls.length; assert.equal((await s.webhook('103', { type: 'merchant_order' })).status,200); assert.equal(s.calls.length,n);
   s.fallarMP(); assert.equal((await s.webhook()).status,500);
+});
+test('webhook firmado con pago desconocido en MP responde 200 sin cambios', async t => {
+  const s = escenario(t), id = await s.preparar();
+  const antes = await s.fila(id);
+  const log = t.mock.method(console, 'log', () => {});
+  assert.equal((await s.webhook('999')).status, 200);
+  await s.terminar();
+  assert.deepEqual(await s.fila(id), antes);
+  assert.equal((await s.DB.prepare('SELECT count(*) AS n FROM pagos').first()).n, 0);
+  assert.equal(s.lecturas(), 0);
+  assert.deepEqual(log.mock.calls.map(c => c.arguments), [[{ payment_id: '999' }]]);
+});
+test('fallo de búsqueda en conciliación devuelve 200 y conserva confirmando', async t => {
+  const s = escenario(t), id = await s.preparar();
+  const log = t.mock.method(console, 'log', () => {});
+  s.fallarMP();
+  const r = await s.req(`/tiradas/${id}`);
+  assert.equal(r.status, 200);
+  assert.equal((await r.json()).estado, 'confirmando');
+  assert.equal((await s.fila(id)).estado, 'confirmando');
+  assert.ok((await s.fila(id)).consulta_mp_en);
+  assert.equal((await s.DB.prepare('SELECT count(*) AS n FROM pagos').first()).n, 0);
+  assert.equal(s.lecturas(), 0);
+  assert.deepEqual(log.mock.calls.map(c => c.arguments), [[{ id }]]);
+  await s.req(`/tiradas/${id}`);
+  assert.equal(s.calls.filter(c => c.url.pathname.endsWith('/search')).length, 1);
 });
 test('firma: mayúsculas, pares ausentes y formato inválido', async () => {
   const secret = randomBytes(32).toString('hex');
