@@ -1,3 +1,5 @@
+import { scheduled } from './limpieza.js';
+export { scheduled };
 import { cuerpo, ErrorHTTP, json, limitar, precio } from './http.js';
 import { clienteMP, validarFirma } from './mercadopago.js';
 import { crearTirada, obtenerTirada, iniciarPago, validarPregunta } from './tiradas.js';
@@ -6,6 +8,7 @@ import { procesarPago } from './pagos.js';
 // Inyección explícita únicamente para tests: el runtime usa fetch y generarLectura reales.
 export function crearWorker({ fetchImpl, generar } = {}) {
   return {
+    scheduled,
     async fetch(request, env, ctx) {
       try {
         const url = new URL(request.url), path = url.pathname, method = request.method;

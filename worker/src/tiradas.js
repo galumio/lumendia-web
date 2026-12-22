@@ -1,3 +1,4 @@
+import { generarLectura } from './lectura.js';
 import { evaluarPregunta } from '../../public/tarot/js/filtro.js';
 import datos from '../../public/tarot/data/cards.json' with { type: 'json' };
 import { ErrorHTTP, origenPermitido, precio } from './http.js';
@@ -37,7 +38,7 @@ async function buscar(id, env) {
   if (!t) throw new ErrorHTTP(404, { error: 'no_encontrada' });
   return t;
 }
-export async function obtenerTirada(id, env, ctx, mp, generar) {
+export async function obtenerTirada(id, env, ctx, mp, generar = generarLectura) {
   let t = await buscar(id, env);
   if (t.estado === 'confirmando') {
     // Adquirir la ventana en SQL, antes del fetch y sin carrera entre lectores.
@@ -51,12 +52,24 @@ export async function obtenerTirada(id, env, ctx, mp, generar) {
       t = await buscar(id, env);
     }
   }
+  if (t.estado === 'generando' && !t.vencida) {
+    const r = await env.DB.prepare(`UPDATE tiradas
+      SET actualizada_en = datetime('now'),
+          estado = CASE WHEN intentos_ia >= 4 THEN 'error_ia' ELSE 'generando' END
+      WHERE id = ? AND estado = 'generando' AND vencida = 0
+        AND actualizada_en < datetime('now', '-90 seconds')`).bind(id).run();
+    if (r.meta.changes) {
+      t = await buscar(id, env);
+      if (t.estado === 'generando') ctx.waitUntil(generar({ ...t, cartas: JSON.parse(t.cartas) }, env));
+    }
+  }
   return { id: t.id, intencion: t.intencion, pregunta: t.pregunta, cartas: JSON.parse(t.cartas),
-    conector_idx: t.conector_idx, estado: t.estado, ...(t.estado === 'lista' ? { lectura: t.lectura } : {}) };
+    conector_idx: t.conector_idx, estado: t.estado, vencida: Boolean(t.vencida),
+    ...(t.motivo === 'crisis' ? { motivo: t.motivo } : {}), ...(t.estado === 'lista' && !t.vencida ? { lectura: t.lectura } : {}) };
 }
 export async function iniciarPago(id, request, env, mp) {
   const t = await buscar(id, env);
-  if (!['pendiente_pago', 'rechazado', 'confirmando'].includes(t.estado)) throw new ErrorHTTP(409, { error: 'estado_invalido' });
+  if (t.vencida || !['pendiente_pago', 'rechazado', 'confirmando'].includes(t.estado)) throw new ErrorHTTP(409, { error: 'estado_invalido' });
   filtrar(t.pregunta);
   const monto = precio(env);
   const origin = origenPermitido(request, env) || env.FRONT_URL;

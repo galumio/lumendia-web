@@ -132,7 +132,10 @@
     "no_encontrada_texto": "Revisá que el link esté completo o empezá una tirada nueva.",
     "no_encontrada_boton": "Empezar una tirada",
     "demora_reintentar_texto": "Si no llegaste a completar el pago, podés volver a intentarlo.",
-    "demora_reintentar_boton": "Volver al pago"
+    "demora_reintentar_boton": "Volver al pago",
+    "vencida_titulo": "Esta lectura ya no está guardada",
+    "vencida_texto": "Guardamos las preguntas y las lecturas 90 días y después las borramos. Las cartas de tu tirada siguen acá.",
+    "crisis_pago_texto": "No vamos a hacer esta lectura y te vamos a devolver el dinero en Mercado Pago. No tenés que hacer nada."
   },
   "lectura_demo": "TEXTO DE PRUEBA. Las tres cartas, juntas, dibujan un movimiento: lo que hoy está a la vista, lo que trabaja por debajo y hacia dónde podría ir todo si le prestás atención. Esta lectura no anticipa hechos. Te propone una pregunta para llevarte: ¿qué parte de esto depende de vos y cuál no? En la versión real, este texto lo escribe la IA a partir de tus tres cartas y de tu pregunta.",
   "errores": {

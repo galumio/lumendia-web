@@ -71,13 +71,15 @@ function telefonos(linea) {
   else p.textContent = linea.texto;
   return p;
 }
-function bloqueo(tipo) {
+function bloqueo(tipo, despuesDelPago = false) {
   const t = textos['bloqueo_' + tipo], s = pantalla('bloqueo', t.titulo, t.texto);
   // Remove old card screens entirely for a crisis, including from the accessibility tree.
   if (tipo === 'crisis') {
     for (const other of [...pantallas.children]) if (other !== s) other.remove();
     for (const linea of t.lineas.length ? t.lineas : [{ texto: t.lineas_pendientes }]) s.append(telefonos(linea));
-    s.append(telefonos(t.emergencia), boton(t.boton, inicio));
+    s.append(telefonos(t.emergencia));
+    if (despuesDelPago) s.append(nodo('p', textos.desenlace.crisis_pago_texto));
+    s.append(boton(t.boton, inicio));
   } else s.append(boton(t.boton_cambiar, preguntar), boton(t.boton_inicio, inicio, true));
 }
 function entero(n) {
@@ -167,8 +169,18 @@ function descarga() {
 }
 function finalLista() {
   const t = textos.desenlace, s = pantalla('desenlace', tituloTirada());
-  const mesa = nodo('div', null, 'resultado-cartas'); tirada.cartas.forEach((id, i) => mesa.append(cartaLectura(id, i, true))); s.append(mesa, nodo('h2', t.lista_etiqueta), nodo('p', tirada.lectura, 'lectura-final'), boton(t.copiar, b => copiar(tirada.lectura, t.copiado, b)), boton(t.descargar, descarga, true));
-  linkGuardado(s, true); s.append(boton(t.otra, inicio, true));
+  const mesa = nodo('div', null, 'resultado-cartas');
+  tirada.cartas.forEach((id, i) => mesa.append(cartaLectura(id, i, true)));
+  s.append(mesa);
+  if (tirada.vencida) {
+    s.append(nodo('h2', t.vencida_titulo), nodo('p', t.vencida_texto));
+  } else {
+    const lectura = nodo('div', null, 'lectura-final');
+    for (const parrafo of tirada.lectura.split(/\r?\n\s*\r?\n/).filter(p => p.trim())) lectura.append(nodo('p', parrafo.trim()));
+    s.append(nodo('h2', t.lista_etiqueta), lectura, boton(t.copiar, b => copiar(tirada.lectura, t.copiado, b)), boton(t.descargar, descarga, true));
+    linkGuardado(s, true);
+  }
+  s.append(boton(t.otra, inicio, true));
 }
 function estado(tipo) {
   const t = textos.desenlace;
@@ -188,10 +200,11 @@ async function restaurar(id) {
     if (actualEpoch !== epoch) return;
     tirada = nueva;
     if (!tirada) { estado('no_encontrada'); return; }
+    if (tirada.vencida) { finalLista(); return; }
     if (tirada.estado === 'pendiente_pago') { revelacion(); return; }
     if (tirada.estado === 'lista') { finalLista(); return; }
     if (tirada.estado === 'rechazado') { estado('rechazo'); return; }
-    if (tirada.estado === 'error_ia') { estado('error'); return; }
+    if (tirada.estado === 'error_ia') { if (tirada.motivo === 'crisis') bloqueo('crisis', true); else estado('error'); return; }
     if (!['confirmando', 'generando'].includes(tirada.estado)) { estado('no_encontrada'); return; }
     if (Date.now() - inicioConsulta >= timeout) { estado('demora'); return; }
     if (anterior !== tirada.estado) { estado(tirada.estado); anterior = tirada.estado; }

@@ -8,6 +8,7 @@ export function baseMemoria() {
   const sqlite = new DatabaseSync(':memory:');
   sqlite.exec('PRAGMA foreign_keys = ON');
   sqlite.exec(readFileSync(new URL('../migrations/0001_inicial.sql', import.meta.url), 'utf8'));
+  sqlite.exec(readFileSync(new URL('../migrations/0002_motivo.sql', import.meta.url), 'utf8'));
   function prepare(sql) {
     let valores = [];
     return {
