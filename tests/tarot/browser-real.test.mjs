@@ -9,7 +9,8 @@ try {
   const page = await context.newPage();
   const errors = []; page.on('pageerror', e => errors.push(e.message));
   let status = 'pendiente_pago', errorCrear = 0, resultado = 'tema', errorLeer = 0, errorConfig = false, lecturas = 0;
-  let consultas = 0;
+  let consultas = 0, vencida = false, motivo;
+  const lecturaReal = 'Primer párrafo con <b>texto literal</b>.\n\nSegundo párrafo.\n\n¿Con qué te quedás?';
   const tirada = { id: 'Prueba123456', intencion: 'general', pregunta: '', cartas: datos.cartas.slice(0,3).map(c => c.id), conector_idx: 0 };
   await context.route('**/api/tarot/**', async route => {
     consultas++;
@@ -24,7 +25,7 @@ try {
       code = errorCrear || 201; body = errorCrear === 422 ? { resultado } : errorCrear ? {} : { id: tirada.id };
     } else {
       lecturas++; code = errorLeer || 200;
-      body = { ...tirada, estado: status, ...(status === 'lista' ? { lectura: textos.lectura_demo } : {}) };
+      body = { ...tirada, estado: status, vencida, motivo, ...(status === 'lista' && !vencida ? { lectura: lecturaReal } : {}) };
     }
     await route.fulfill({ status: code, contentType: 'application/json', body: JSON.stringify(body) });
   });
@@ -59,6 +60,35 @@ try {
     assert.equal(await page.locator('#pantalla-bloqueo h1').innerText(),textos['bloqueo_' + resultado].titulo);
     if (resultado === 'crisis') assert.equal(await page.locator('#pantallas .carta').count(),0);
   }
+  // El texto del servidor se muestra en párrafos sin interpretar HTML.
+  errorCrear = 0; status = 'lista';
+  await page.goto(base + '/tarot/?id=' + tirada.id); await visible('desenlace');
+  assert.equal(await page.locator('.lectura-final p').count(), 3);
+  assert.equal(await page.locator('.lectura-final b').count(), 0);
+  assert.equal(await page.locator('.lectura-final p').first().textContent(), 'Primer párrafo con <b>texto literal</b>.');
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  await page.getByRole('button', { name: textos.desenlace.copiar, exact: true }).click();
+  assert.equal((await page.evaluate(() => navigator.clipboard.readText())).replace(/\r\n/g, '\n'), lecturaReal);
+  const [download] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: textos.desenlace.descargar, exact: true }).click()]);
+  const { readFile } = await import('node:fs/promises');
+  assert.ok((await readFile(await download.path(), 'utf8')).includes(lecturaReal));
+  vencida = true;
+  await page.reload(); await visible('desenlace');
+  assert.equal(await page.locator('.resultado-cartas article').count(), 3);
+  assert.equal(await page.getByText(textos.desenlace.vencida_titulo, { exact: true }).isVisible(), true);
+  assert.equal(await page.locator('.lectura-final').count(), 0);
+  assert.equal(await page.getByRole('button', { name: textos.desenlace.descargar, exact: true }).count(), 0);
+  vencida = false; status = 'error_ia'; motivo = 'crisis';
+  await page.reload(); await visible('bloqueo');
+  assert.equal(await page.getByText(textos.desenlace.crisis_pago_texto, { exact: true }).isVisible(), true);
+  for (const linea of [...textos.bloqueo_crisis.lineas, textos.bloqueo_crisis.emergencia]) {
+    assert.equal(await page.locator('#pantalla-bloqueo a[href="tel:' + linea.tel + '"]').isVisible(), true);
+  }
+  assert.equal(await page.locator('#pantallas .carta').count(), 0);
+  motivo = undefined;
+  await page.reload(); await visible('desenlace');
+  assert.equal(await page.getByRole('heading', { name: textos.desenlace.error_titulo }).isVisible(), true);
+  console.log('OK párrafos seguros, copia/descarga, vencimiento, crisis pagada y error común');
   status = 'pendiente_pago';
   for (errorCrear of [429,500]) {
     await elegir(base); await visible('error-local');

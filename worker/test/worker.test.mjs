@@ -1,3 +1,4 @@
+import { respuesta, textoValido } from './fixtures.mjs';
 import { baseMemoria } from './helpers.mjs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -10,7 +11,7 @@ import cards from '../../public/tarot/data/cards.json' with { type: 'json' };
 const datos = { intencion: 'general', pregunta: '', cartas: cards.cartas.slice(0, 3).map(c => c.id) };
 function escenario(t) {
   const DB = baseMemoria(); t.after(() => DB.sqlite.close());
-  const env = { DB, PRECIO_ARS: '2500', MODO_PRUEBA: '1', FRONT_URL: 'http://localhost:4321',
+  const env = { DB, GEMINI_MODEL: 'gemini-3.8-flash', GEMINI_API_KEY: 'clave-ficticia-test', PRECIO_ARS: '2500', MODO_PRUEBA: '1', FRONT_URL: 'http://localhost:4321',
     CORS_ORIGIN: 'http://localhost:4321,http://127.0.0.1:4321',
     MP_ACCESS_TOKEN: randomBytes(20).toString('hex'), MP_WEBHOOK_SECRET: randomBytes(32).toString('hex'),
     LIMITE_CREAR: { limit: async () => ({ success: true }) }, LIMITE_LEER: { limit: async () => ({ success: true }) } };
@@ -28,7 +29,7 @@ function escenario(t) {
     const p = pagos.get(decodeURIComponent(u.pathname.split('/').at(-1)));
     return Response.json(p ?? {}, { status: p ? 200 : 404 });
   };
-  const worker = crearWorker({ fetchImpl, generar: async (...args) => { lecturas++; return generarLectura(...args); } });
+  const worker = crearWorker({ fetchImpl, generar: async (...args) => { lecturas++; return generarLectura(...args, { fetchImpl: async () => respuesta() }); } });
   const ctx = { waitUntil(promise) { tareas.push(promise); } };
   const req = (path, method = 'GET', body, headers = {}) => worker.fetch(new Request('https://worker.example.test/api/tarot' + path, {
     method, headers: { 'CF-Connecting-IP': '192.0.2.1', ...headers }, ...(body === undefined ? {} : { body: JSON.stringify(body) })
@@ -85,7 +86,7 @@ test('3. webhook firmado confirma el pago y genera una lectura', async t => {
   assert.equal((await s.webhook()).status, 200); await s.terminar();
   assert.equal((await s.fila(id)).estado, 'lista'); assert.equal(s.lecturas(), 1);
   assert.equal((await s.fila(id)).intentos_ia, 1);
-  assert.match((await s.fila(id)).lectura, /^LECTURA DE PRUEBA/);
+  assert.equal((await s.fila(id)).lectura, textoValido());
 });
 test('4. cinco webhooks concurrentes y cinco reenvíos generan una sola vez', async t => {
   const s = escenario(t), id = await s.preparar(); s.agregar(id);
@@ -221,11 +222,11 @@ test('firma: mayúsculas, pares ausentes y formato inválido', async () => {
   }
   assert.equal(await validarFirma(new Request('https://example.test',{headers:{'x-signature':'ts=1,v1=xyz'}}),secret),false);
 });
-test('fallo de generación queda en error_ia sin reintentar el cobro', async t => {
+test('fallo de persistencia no consume un intento y permite recuperar la tirada', async t => {
   const s = escenario(t), id = await s.crear();
   await s.DB.prepare("UPDATE tiradas SET estado = 'generando' WHERE id = ?").bind(id).run();
-  let primera = true;
-  const DB = { prepare(sql) { if (primera) { primera = false; throw new Error('fallo'); } return s.DB.prepare(sql); } };
-  await generarLectura({ id }, { DB });
-  assert.equal((await s.fila(id)).estado,'error_ia'); assert.equal((await s.fila(id)).intentos_ia,1);
+  const DB = { prepare() { throw new Error('fallo D1'); } };
+  await assert.rejects(generarLectura({ id }, { DB }), /fallo D1/);
+  assert.equal((await s.fila(id)).estado, 'generando');
+  assert.equal((await s.fila(id)).intentos_ia, 0);
 });

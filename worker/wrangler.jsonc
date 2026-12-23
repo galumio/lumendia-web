@@ -4,11 +4,14 @@
   "compatibility_date": "2026-12-10",
   "workers_dev": true,
   "vars": {
+    "GEMINI_MODEL": "gemini-3.8-flash",
+    "RETENCION_DIAS": "90",
     "PRECIO_ARS": "2500",
     "MODO_PRUEBA": "1",
     "FRONT_URL": "http://localhost:4321",
     "CORS_ORIGIN": "http://localhost:4321,http://127.0.0.1:4321"
   },
+  "triggers": { "crons": ["17 6 * * *"] },
   "d1_databases": [
     { "binding": "DB", "database_name": "tarot-prueba", "database_id": "COMPLETAR_ID_D1_PRUEBA", "migrations_dir": "migrations" }
   ],
@@ -20,7 +23,8 @@
     "produccion": {
       "workers_dev": false,
       "routes": [{ "pattern": "lumendia.com.ar/api/tarot/*", "zone_name": "lumendia.com.ar" }],
-      "vars": { "PRECIO_ARS": "2500", "MODO_PRUEBA": "0", "FRONT_URL": "https://lumendia.com.ar", "CORS_ORIGIN": "" },
+      "vars": { "GEMINI_MODEL": "gemini-3.8-flash", "RETENCION_DIAS": "90", "PRECIO_ARS": "2500", "MODO_PRUEBA": "0", "FRONT_URL": "https://lumendia.com.ar", "CORS_ORIGIN": "" },
+      "triggers": { "crons": ["17 6 * * *"] },
       "d1_databases": [
         { "binding": "DB", "database_name": "tarot", "database_id": "COMPLETAR_ID_D1_PRODUCCION", "migrations_dir": "migrations" }
       ],
